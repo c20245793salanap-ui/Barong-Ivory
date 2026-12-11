@@ -22,7 +22,25 @@ import { festivals } from '../data/festivals.js';
     <p class="collection-note">
       Dates and programs can change. No unverified procession routes or current-year schedules are
       published here; confirm details with the municipality, parish, or event organizers before travel.
+      Photo captions identify contextual church or place photographs as such; they are not presented
+      as festival coverage. No substitute image is used for El Pasubat or the Balayan celebration.
     </p>
+    <figure class="festival-banner reveal">
+      <img
+        src="/images/basilica-bell.jpg"
+        alt="Historic bell at the Basilica of St. Martin of Tours in Taal"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        <span>A detail of Taal’s basilica; place imagery, not festival-event coverage.</span>
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Taal_Basilica_Heritage_Bell,_Batangas,_May_2026.jpg"
+          target="_blank"
+          rel="noreferrer"
+        >Photo: Ralff Nestor Nacor, CC BY-SA 4.0</a>
+      </figcaption>
+    </figure>
     <div class="festival-grid">
       {festivals.map((festival) => <FestivalCard festival={festival} />)}
     </div>

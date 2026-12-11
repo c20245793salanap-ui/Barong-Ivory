@@ -5,11 +5,12 @@ interface Props {
     category: string;
     description: string;
     location?: string;
-    image: string;
-    imageAlt: string;
+    image?: string;
+    imageAlt?: string;
     imageCaption?: string;
-    credit: string;
-    creditUrl: string;
+    imageUnavailable?: string;
+    credit?: string;
+    creditUrl?: string;
     source: string;
   };
 }
@@ -18,13 +19,22 @@ const { landmark } = Astro.props;
 ---
 
 <article class="story-card reveal">
-  <figure class="story-card__media">
-    <img src={landmark.image} alt={landmark.imageAlt} loading="lazy" decoding="async" />
+  <figure class:list={['story-card__media', { 'story-card__media--empty': !landmark.image }]}>
+    {landmark.image ? (
+      <img src={landmark.image} alt={landmark.imageAlt ?? ''} loading="lazy" decoding="async" />
+    ) : (
+      <div class="image-unavailable" role="img" aria-label={landmark.imageUnavailable}>
+        <span>Photograph omitted</span>
+        <small>{landmark.imageUnavailable}</small>
+      </div>
+    )}
     <span class="story-card__category">{landmark.category}</span>
-    <figcaption class="image-credit">
-      {landmark.imageCaption && <span>{landmark.imageCaption} </span>}
-      <a href={landmark.creditUrl} target="_blank" rel="noreferrer">Photo: {landmark.credit}</a>
-    </figcaption>
+    {landmark.image && (
+      <figcaption class="image-credit">
+        {landmark.imageCaption && <span>{landmark.imageCaption} </span>}
+        <a href={landmark.creditUrl} target="_blank" rel="noreferrer">Photo: {landmark.credit}</a>
+      </figcaption>
+    )}
   </figure>
   <div class="story-card__body">
     <p class="story-card__location">{landmark.location}</p>

@@ -6,11 +6,12 @@ interface Props {
     category: string;
     schedule: string;
     description: string;
-    image: string;
-    imageAlt: string;
+    image?: string;
+    imageAlt?: string;
     imageCaption?: string;
-    credit: string;
-    creditUrl: string;
+    imageUnavailable?: string;
+    credit?: string;
+    creditUrl?: string;
   };
 }
 
@@ -18,12 +19,21 @@ const { festival } = Astro.props;
 ---
 
 <article class="festival-card reveal">
-  <figure class="festival-card__media">
-    <img src={festival.image} alt={festival.imageAlt} loading="lazy" decoding="async" />
-    <figcaption class="image-credit">
-      {festival.imageCaption && <span>{festival.imageCaption} </span>}
-      <a href={festival.creditUrl} target="_blank" rel="noreferrer">Photo: {festival.credit}</a>
-    </figcaption>
+  <figure class:list={['festival-card__media', { 'festival-card__media--empty': !festival.image }]}>
+    {festival.image ? (
+      <img src={festival.image} alt={festival.imageAlt ?? ''} loading="lazy" decoding="async" />
+    ) : (
+      <div class="image-unavailable" role="img" aria-label={festival.imageUnavailable}>
+        <span>Event photograph omitted</span>
+        <small>{festival.imageUnavailable}</small>
+      </div>
+    )}
+    {festival.image && (
+      <figcaption class="image-credit">
+        {festival.imageCaption && <span>{festival.imageCaption} </span>}
+        <a href={festival.creditUrl} target="_blank" rel="noreferrer">Photo: {festival.credit}</a>
+      </figcaption>
+    )}
   </figure>
   <div class="festival-card__body">
     <div class="festival-card__tags">

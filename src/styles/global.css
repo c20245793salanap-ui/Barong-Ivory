@@ -522,6 +522,53 @@ textarea {
   color: inherit;
 }
 
+.image-availability-note {
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.festival-feature {
+  position: relative;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid rgba(211, 181, 116, 0.55);
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(185, 154, 91, 0.2), transparent 35%),
+    linear-gradient(145deg, #202f3b, #17232d);
+  color: #f5f0e6;
+}
+
+.festival-feature__overline,
+.festival-feature__caption {
+  color: #e3c987;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.festival-feature__title {
+  margin-block: 0.6rem 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 7rem);
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+}
+
+.festival-feature p {
+  max-width: 24rem;
+  margin: 1.5rem 0 0;
+  color: rgba(245, 240, 230, 0.76);
+  font-size: 0.78rem;
+}
+
 .craft-plate {
   position: relative;
   min-height: 410px;
@@ -657,6 +704,34 @@ textarea {
   height: 100%;
   object-fit: cover;
   transition: transform 500ms ease;
+}
+
+.image-unavailable {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(ellipse at 75% 20%, rgba(185, 154, 91, 0.16), transparent 40%),
+    linear-gradient(145deg, var(--soft), var(--paper));
+  color: var(--ink);
+}
+
+.image-unavailable > span {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.image-unavailable > small {
+  max-width: 24rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 .story-card:hover .story-card__media img,
@@ -810,6 +885,168 @@ textarea {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem;
+}
+
+.festival-banner {
+  position: relative;
+  height: clamp(250px, 42vw, 520px);
+  margin: 0 0 2rem;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.festival-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.festival-banner::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(17, 29, 39, 0.82), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.festival-banner figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  color: #fffdf8;
+  font-size: 0.7rem;
+}
+
+.festival-banner figcaption a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.photo-gallery {
+  columns: 4 220px;
+  column-gap: 1rem;
+}
+
+.photo-gallery__item {
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.photo-gallery__link {
+  display: block;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.photo-gallery__link img {
+  width: 100%;
+  height: auto;
+  transition: transform 450ms ease;
+}
+
+.photo-gallery__link:hover img,
+.photo-gallery__link:focus-visible img {
+  transform: scale(1.035);
+}
+
+.photo-gallery__caption {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.photo-gallery__caption > span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.photo-gallery__caption strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.photo-gallery__caption a,
+.photo-lightbox__caption a {
+  width: fit-content;
+  color: var(--blue-deep);
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.photo-lightbox__caption a {
+  color: #e3c987;
+}
+
+.dark .photo-gallery__caption a,
+.dark .photo-lightbox__caption a {
+  color: var(--blue);
+}
+
+.photo-lightbox {
+  position: fixed;
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 92vh;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid rgba(211, 181, 116, 0.55);
+  background: var(--night);
+  color: #f5f0e6;
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(10, 17, 23, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.photo-lightbox__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(245, 240, 230, 0.5);
+  background: rgba(23, 35, 45, 0.8);
+  color: #f5f0e6;
+  cursor: pointer;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.photo-lightbox__figure {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.photo-lightbox__image {
+  width: 100%;
+  max-height: min(70vh, 760px);
+  object-fit: contain;
+}
+
+.photo-lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  color: rgba(245, 240, 230, 0.85);
+  font-size: 0.8rem;
 }
 
 .festival-card {
@@ -1213,6 +1450,10 @@ textarea {
   .festival-grid {
     grid-template-columns: 1fr;
   }
+
+  .photo-gallery {
+    columns: 3 180px;
+  }
 }
 
 @media (max-width: 650px) {
@@ -1275,6 +1516,10 @@ textarea {
     min-height: 300px;
   }
 
+  .festival-feature {
+    min-height: 330px;
+  }
+
   .craft-plate {
     min-height: 330px;
   }
@@ -1301,6 +1546,31 @@ textarea {
 
   .festival-card__body {
     padding: 1.2rem;
+  }
+
+  .photo-gallery {
+    columns: 2 130px;
+    column-gap: 0.65rem;
+  }
+
+  .photo-gallery__item {
+    margin-bottom: 0.65rem;
+  }
+
+  .photo-gallery__caption {
+    gap: 0.35rem;
+    padding: 0.65rem;
+    font-size: 0.63rem;
+  }
+
+  .photo-lightbox {
+    width: calc(100vw - 1rem);
+    padding: 0.8rem;
+  }
+
+  .photo-lightbox__caption {
+    padding-right: 1.5rem;
+    font-size: 0.72rem;
   }
 
   .page-intro__inner {

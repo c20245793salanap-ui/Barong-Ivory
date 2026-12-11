@@ -34,10 +34,12 @@ entries distinguish Taal-specific observances from the nearby Balayan celebratio
 - Scroll-triggered transitions and a page progress indicator
 - A tourism inquiry form with client-side required-field and email validation
 - A Resend endpoint with server-side validation, a honeypot, bounded fields, and truthful delivery status
-- Locally stored photographs with visible photographer/license attribution
+- A responsive, keyboard-accessible photo gallery with a native lightbox
+- Locally stored, high-resolution photographs with visible photographer/license attribution
+- Explicit no-photo notes rather than unrelated or unverified substitutions
 
-This branch (`feat/resend-contact`) adds optional server-side email delivery. The core site is
-available on `main` as a static build without an email endpoint.
+Email delivery is optional; the main branch includes the Vercel endpoint, which reports clearly
+when the Resend service is not configured.
 
 ## Project structure
 
@@ -50,9 +52,11 @@ src/
 │   ├── Header.astro
 │   ├── LandmarkCard.astro
 │   ├── PageHeader.astro
+│   ├── PhotoGallery.astro
 │   └── Section.astro
 ├── data/
 │   ├── festivals.js
+│   ├── gallery.js
 │   └── landmarks.js
 ├── layouts/
 │   └── BaseLayout.astro
@@ -130,9 +134,20 @@ rather than guessing. Please verify events, transport, and site access locally b
 Photographs are from Wikimedia Commons and are attributed on the pages. Original file pages and
 licenses:
 
+- Taal Basilica hero — ImaheNiNiño1989, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Minor_Basilica_of_Saint_Martin_of_Tours_or_Taal_Basilica_85M7766.jpg)
+- Additional Taal Basilica view — ImaheNiNiño1989, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Minor_Basilica_of_Saint_Martin_of_Tours_or_Taal_Basilica_85M7772.jpg)
 - Basilica of Taal-front — Cesarcambay, [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Basilica_of_Taal-front.JPG)
+- Basilica bell — Ralff Nestor Nacor, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Taal_Basilica_Heritage_Bell,_Batangas,_May_2026.jpg)
 - Marcela Agoncillo Museum — Patrickroque01, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Marcela_Agoncillo_Museum_(Calle_Marcela_Agoncillo,_Taal,_Batangas;_11-02-2024).jpg)
 - Villavicencio Wedding Gift House — Eric Jam, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Villavicencio_Wedding_Gift_House1.JPG)
+- Ancestral House in Taal — Elmer B. Domingo, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ancestral_House_in_Taal,_Batangas.jpg)
+- Ylagan–de la Rosa Ancestral House, facade and entrance — Ramon FVelasquez, [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/Category:Ylagan%E2%80%93de_la_Rosa_Ancestral_House)
+- Galleria Taal facade — Ralff Nestor Nacor, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Galleria_Taal,_Batangas,_May_2026.jpg)
+- Galleria Taal camera photographs — Markadan, [CC BY 4.0](https://commons.wikimedia.org/wiki/Category:Galleria_Taal)
 - Our Lady of Caysasay Church — Ralff Nestor Nacor, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Our_Lady_of_Caysasay_Church,_Taal,_Batangas.jpg)
 - San Lorenzo Ruiz Steps — Ralff Nestor Nacor, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:San_Lorenzo_Ruiz_Steps,_Taal,_Batangas_(March_2020).jpg)
-- Barong textile — P1898, [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Barong_tagalog_October_4_2026_Cloth_from_the_Philippines.jpg)
+- Burdang Taal hand-embroidery photographs — P1898, [CC BY 4.0](https://commons.wikimedia.org/wiki/Category:Bordado_de_Apolonia)
+
+No verified, openly licensed event photograph was found for El Pasubat or a Taal-area balisong
+artisan, so those subjects are described without implying unrelated imagery is authentic coverage.
+Museum photos are omitted where a verified image of the named site could not be found.

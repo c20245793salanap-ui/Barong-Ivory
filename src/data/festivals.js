@@ -6,11 +6,8 @@ export const festivals = [
     schedule: 'Dates and program vary; confirm the current schedule locally.',
     description:
       'A Taal celebration associated with the town’s local products, food traditions, and community identity. The festival program can change from year to year, so check an official local announcement before making plans.',
-    image: '/images/taal-basilica.jpg',
-    imageAlt: 'The Basilica and historic center of Taal, setting for local celebrations',
-    imageCaption: 'Taal setting; not a festival-event photograph.',
-    credit: 'Cesarcambay, CC BY 3.0',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Basilica_of_Taal-front.JPG',
+    imageUnavailable:
+      'No verified, openly licensed El Pasubat event photograph was found; no substitute image is shown.',
   },
   {
     name: 'Feast of St. Martin of Tours',
@@ -20,8 +17,8 @@ export const festivals = [
     description:
       'A religious celebration centered on Taal’s patron saint and basilica. Visitors should follow parish guidance, keep quiet during services, and verify the current program before traveling.',
     image: '/images/taal-basilica.jpg',
-    imageAlt: 'Basilica of St. Martin of Tours, Taal',
-    imageCaption: 'Church photograph; not an event photograph.',
+    imageAlt: 'Facade of the Basilica of St. Martin of Tours in Taal',
+    imageCaption: 'Church facade; not event coverage.',
     credit: 'Cesarcambay, CC BY 3.0',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Basilica_of_Taal-front.JPG',
   },
@@ -34,7 +31,7 @@ export const festivals = [
       'The shrine of Our Lady of Caysasay remains a place of prayer and devotion. This entry refers to living religious practice rather than a fixed public festival; visitors are asked to respect worship and privacy.',
     image: '/images/caysasay-shrine.jpg',
     imageAlt: 'Our Lady of Caysasay Church in Taal',
-    imageCaption: 'Shrine photograph; not an event photograph.',
+    imageCaption: 'The shrine; not event coverage.',
     credit: 'Ralff Nestor Nacor, CC BY-SA 4.0',
     creditUrl:
       'https://commons.wikimedia.org/wiki/File:Our_Lady_of_Caysasay_Church,_Taal,_Batangas.jpg',
@@ -48,7 +45,7 @@ export const festivals = [
       'Holy Week is observed through religious services and community practice. The guide does not publish an unverified procession route or timetable; check parish announcements and follow event-day directions.',
     image: '/images/san-lorenzo-steps.jpg',
     imageAlt: 'Historic stone steps in Taal',
-    imageCaption: 'Historic route; not an event photograph.',
+    imageCaption: 'Historic devotional route; not event coverage.',
     credit: 'Ralff Nestor Nacor, CC BY-SA 4.0',
     creditUrl:
       'https://commons.wikimedia.org/wiki/File:San_Lorenzo_Ruiz_Steps,_Taal,_Batangas_(March_2020).jpg',
@@ -60,11 +57,7 @@ export const festivals = [
     schedule: 'Traditionally held on June 24; confirm the current municipal program.',
     description:
       'A neighboring-community celebration in Balayan, not a Taal festival. It is included as a regional day trip and is associated with the town’s feast of St. John the Baptist.',
-    image: '/images/villavicencio-house.jpg',
-    imageAlt: 'Historic Taal architecture; not a photograph of Parada ng Lechon in Balayan',
-    imageCaption: 'Taal heritage image; not event coverage from Balayan.',
-    credit: 'Eric Jam, CC BY-SA 4.0',
-    creditUrl:
-      'https://commons.wikimedia.org/wiki/File:Villavicencio_Wedding_Gift_House1.JPG',
+    imageUnavailable:
+      'Event photography omitted: Parada ng Lechon takes place in Balayan, not Taal.',
   },
 ];

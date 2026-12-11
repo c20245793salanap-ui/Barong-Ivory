@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandmarkCard from '../components/LandmarkCard.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
 import Section from '../components/Section.astro';
 import { landmarks } from '../data/landmarks.js';
 
@@ -16,7 +17,7 @@ const featuredLandmarks = landmarks.slice(0, 3);
   <section class="hero" data-home-hero aria-labelledby="home-title">
     <img
       class="hero__image"
-      src="/images/taal-basilica.jpg"
+      src="/images/hero-basilica.jpg"
       alt="Basilica of St. Martin of Tours rising above Taal’s historic town center"
       fetchpriority="high"
     />
@@ -42,7 +43,7 @@ const featuredLandmarks = landmarks.slice(0, 3);
     </div>
     <div class="hero__stamp" aria-hidden="true">Pamana<br />at alaala</div>
     <small class="hero__credit">
-      Photo: <a href="https://commons.wikimedia.org/wiki/File:Basilica_of_Taal-front.JPG" target="_blank" rel="noreferrer">Cesarcambay / Wikimedia Commons, CC BY 3.0</a>
+      Photo: <a href="https://commons.wikimedia.org/wiki/File:Minor_Basilica_of_Saint_Martin_of_Tours_or_Taal_Basilica_85M7766.jpg" target="_blank" rel="noreferrer">ImaheNiNiño1989 / Wikimedia Commons, CC BY-SA 4.0</a>
     </small>
   </section>
 
@@ -69,6 +70,41 @@ const featuredLandmarks = landmarks.slice(0, 3);
   </Section>
 
   <Section
+    eyebrow="Along the old streets"
+    title="A town of homes, thresholds, and remembered lives"
+    description="Taal’s built heritage is part of an inhabited neighborhood. Admire its details from public ways and respect the privacy of residents."
+    variant="tinted"
+  >
+    <div class="editorial-grid reveal">
+      <div class="editorial-media">
+        <img
+          src="/images/ylagan-house-facade.jpg"
+          alt="Facade of the marked Ylagan–de la Rosa Ancestral House in Taal"
+          loading="lazy"
+          decoding="async"
+        />
+        <small class="editorial-media__credit">
+          <a href="https://commons.wikimedia.org/wiki/File:Ylagan%E2%80%93de_la_Rosa_Ancestral_House_facade.jpg" target="_blank" rel="noreferrer">Ramon FVelasquez / Wikimedia Commons, CC BY-SA 3.0</a>
+        </small>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Architecture in daily life</p>
+        <h2>Look closely, and let the street set the pace.</h2>
+        <p>
+          Taal’s ancestral homes are not just facades: they are part of the town’s living fabric.
+          This photograph shows the Ylagan–de la Rosa Ancestral House, a marked heritage house
+          whose stone-and-timber form reflects the local bahay na bato tradition.
+        </p>
+        <p>
+          Please view private properties from public streets, and ask before photographing
+          residents or entering a home.
+        </p>
+        <a class="text-link" href="/landmarks">Explore Taal’s historic places <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section
     eyebrow="Begin your walk"
     title="Landmarks with stories to tell"
     description="A first look at the places that help make Taal’s historic center distinctive. Check local access and opening information before setting out."
@@ -89,12 +125,12 @@ const featuredLandmarks = landmarks.slice(0, 3);
     variant="tinted"
   >
     <div class="editorial-grid reveal">
-      <div class="craft-plate" aria-label="Decorative craft panel about Batangas balisong heritage">
+      <div class="craft-plate" aria-label="Illustrative, non-photographic panel about Batangas balisong heritage">
         <span class="craft-plate__orbit" aria-hidden="true"></span>
         <span class="craft-plate__mark" aria-hidden="true">B</span>
         <p class="eyebrow">Batangas · handwork · memory</p>
         <p class="craft-plate__quote">A tradition is more than the object it leaves behind.</p>
-        <span class="craft-plate__caption">Knowledge carried by makers and communities</span>
+        <span class="craft-plate__caption">Illustrative panel · not a photograph of an artisan or workshop</span>
       </div>
       <div class="editorial-copy">
         <p class="eyebrow">A living craft tradition</p>
@@ -107,6 +143,10 @@ const featuredLandmarks = landmarks.slice(0, 3);
         <p>
           This guide presents balisong-making as heritage and artistry. It does not explain how to
           use or make a weapon, nor does it promote products for sale.
+        </p>
+        <p class="image-availability-note">
+          No verified, openly licensed photograph of a Taal-area balisong artisan was found, so no
+          craft image is substituted here.
         </p>
         <ul class="editorial-list">
           <li>Recognize the people and time behind traditional work.</li>
@@ -125,22 +165,22 @@ const featuredLandmarks = landmarks.slice(0, 3);
     <div class="editorial-grid editorial-grid--reverse reveal">
       <div class="editorial-media">
         <img
-          src="/images/barong-textile.jpg"
-          alt="Traditional barong textile detail, illustrating Filipino embroidery and handwork"
+          src="/images/bordado-taal-01.jpg"
+          alt="Hand-embroidered Filipino formal attire documented in Taal"
           loading="lazy"
           decoding="async"
         />
         <small class="editorial-media__credit">
-          <a href="https://commons.wikimedia.org/wiki/File:Barong_tagalog_October_4_2026_Cloth_from_the_Philippines.jpg" target="_blank" rel="noreferrer">P1898 / Wikimedia Commons, CC BY 4.0</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Bordado_de_Apolonia_October_4_2026_Taal_Batangas_01.jpg" target="_blank" rel="noreferrer">P1898 / Wikimedia Commons, CC BY 4.0</a>
         </small>
       </div>
       <div class="editorial-copy">
         <p class="eyebrow">A practice worth preserving</p>
         <h2>Threads that carry skill and story.</h2>
         <p>
-          The barong’s delicate fabric and embroidery celebrate the patience of skilled hands.
-          Motifs, materials, and methods vary; each piece reflects choices made by its maker and the
-          traditions they carry forward.
+          Burdang Taal is a local hand-embroidery tradition represented here by contemporary
+          Filipino formal attire documented in Taal. The image source describes calado work and
+          piña and abaca fabrics; materials and techniques vary between garments and makers.
         </p>
         <p>
           These techniques belong to a wider Filipino heritage. Learning about them means valuing
@@ -152,28 +192,33 @@ const featuredLandmarks = landmarks.slice(0, 3);
 
   <Section variant="dark" eyebrow="Follow the calendar" title="Culture is something you can take part in">
     <div class="editorial-grid editorial-grid--reverse reveal">
-      <div class="editorial-media">
-        <img
-          src="/images/caysasay-shrine.jpg"
-          alt="Our Lady of Caysasay Church, a place of worship in Taal"
-          loading="lazy"
-          decoding="async"
-        />
-        <small class="editorial-media__credit">
-          <a href="https://commons.wikimedia.org/wiki/File:Our_Lady_of_Caysasay_Church,_Taal,_Batangas.jpg" target="_blank" rel="noreferrer">Ralff Nestor Nacor / Wikimedia Commons, CC BY-SA 4.0</a>
-        </small>
+      <div class="festival-feature" aria-label="Typographic panel, not a festival photograph">
+        <span class="festival-feature__overline">A celebration of Taal</span>
+        <span class="festival-feature__title">El<br />Pasubat</span>
+        <span class="festival-feature__caption">Food · local products · shared identity</span>
+        <p>No verified event photograph is available here; this is a typographic panel, not event coverage.</p>
       </div>
       <div class="editorial-copy">
         <p class="eyebrow">Gatherings &amp; observances</p>
         <h2>Visit with curiosity. Join with care.</h2>
         <p>
-          El Pasubat, parish feasts, and seasonal observances each reveal a different part of local
-          identity. Dates and programs can change, so use the calendar as a starting point and
-          confirm details with organizers before travel.
+          El Pasubat and parish observances are part of Taal’s own cultural calendar. The nearby
+          Parada ng Lechon belongs to Balayan, not Taal. Dates and programs can change; confirm
+          details with local organizers before travel.
         </p>
         <a class="button button--light" href="/festivals">Explore the cultural calendar <span aria-hidden="true">↗</span></a>
       </div>
     </div>
+  </Section>
+
+  <Section
+    id="gallery"
+    eyebrow="A visual archive"
+    title="Through the Lens of Taal"
+    description="A selection of place-specific photographs: architecture, devotional routes, museum objects, and hand-embroidery documented in Taal. Each image links to its source and license."
+    variant="tinted"
+  >
+    <PhotoGallery />
   </Section>
 
   <Section eyebrow="Keep exploring" title="Make room for a slower visit" description="Choose a path through architecture, community celebrations, and practical visitor information.">

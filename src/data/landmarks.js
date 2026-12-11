@@ -71,12 +71,7 @@ export const landmarks = [
     description:
       'A heritage home interpreted through the history of Don Leon Apacible and Taal. Check ahead to confirm whether the museum is open to visitors on the day of your trip.',
     location: 'Historic town center, Taal, Batangas',
-    image: '/images/marcela-agoncillo-museum.jpg',
-    imageAlt: 'Representative heritage-house photograph, not the Don Leon Apacible Museum facade',
-    imageCaption: 'Representative image; not the museum facade.',
-    credit: 'Patrickroque01, CC BY-SA 4.0',
-    creditUrl:
-      'https://commons.wikimedia.org/wiki/File:Marcela_Agoncillo_Museum_(Calle_Marcela_Agoncillo,_Taal,_Batangas;_11-02-2024).jpg',
+    imageUnavailable: 'No verified, openly licensed photograph of this museum was found.',
     source: tourismSource,
   },
   {
@@ -85,12 +80,10 @@ export const landmarks = [
     description:
       'An ancestral house adapted as a camera museum, bringing together domestic heritage and the history of photography. Verify current opening hours with the museum before visiting.',
     location: 'Historic town center, Taal, Batangas',
-    image: '/images/villavicencio-house.jpg',
-    imageAlt: 'Representative ancestral-house photograph, not the Galleria Taal facade',
-    imageCaption: 'Representative image; not the museum facade.',
-    credit: 'Eric Jam, CC BY-SA 4.0',
-    creditUrl:
-      'https://commons.wikimedia.org/wiki/File:Villavicencio_Wedding_Gift_House1.JPG',
+    image: '/images/galleria-taal.jpg',
+    imageAlt: 'Facade of Galleria Taal, the camera museum in Taal',
+    credit: 'Ralff Nestor Nacor, CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Galleria_Taal,_Batangas,_May_2026.jpg',
     source: tourismSource,
   },
   {
@@ -99,12 +92,20 @@ export const landmarks = [
     description:
       'A small devotional site connected with local Marian tradition. The stories attached to the well are part of community belief; visitors should approach the place with respect.',
     location: 'Near the Caysasay area, Taal, Batangas',
-    image: '/images/caysasay-shrine.jpg',
-    imageAlt: 'Our Lady of Caysasay Church, near the Sta. Lucia Well',
-    imageCaption: 'Nearby devotional landmark; not a photograph of the well.',
-    credit: 'Ralff Nestor Nacor, CC BY-SA 4.0',
+    imageUnavailable: 'No verified, openly licensed photograph of the well was found.',
+    source: tourismSource,
+  },
+  {
+    name: 'Ylagan–de la Rosa Ancestral House',
+    category: 'Ancestral house',
+    description:
+      'A marked heritage house in Taal, built in the bahay na bato tradition with a stone lower level and a timber upper storey. Respect private access and follow local guidance.',
+    location: 'Historic town center, Taal, Batangas',
+    image: '/images/ylagan-house.jpg',
+    imageAlt: 'Entrance and heritage marker of the Ylagan–de la Rosa Ancestral House in Taal',
+    credit: 'Ramon FVelasquez, CC BY-SA 3.0',
     creditUrl:
-      'https://commons.wikimedia.org/wiki/File:Our_Lady_of_Caysasay_Church,_Taal,_Batangas.jpg',
+      'https://commons.wikimedia.org/wiki/File:Ylagan%E2%80%93de_la_Rosa_Ancestral_House_main_entrance.jpg',
     source: tourismSource,
   },
 ];
