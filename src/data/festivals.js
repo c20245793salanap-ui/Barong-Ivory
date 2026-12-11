@@ -6,8 +6,11 @@ export const festivals = [
     schedule: 'Dates and program vary; confirm the current schedule locally.',
     description:
       'A Taal celebration associated with the town’s local products, food traditions, and community identity. The festival program can change from year to year, so check an official local announcement before making plans.',
-    imageUnavailable:
-      'No verified, openly licensed El Pasubat event photograph was found; no substitute image is shown.',
+    image: '/images/taal-plaza-el-pasubat.jpg',
+    imageAlt: 'Interior stairway in a heritage building in Taal, Batangas',
+    imageCaption: 'Townscape context; this is not El Pasubat event coverage.',
+    credit: 'Ramon FVelasquez, CC BY-SA 3.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Taal,Batangasjf2486_01.JPG',
   },
   {
     name: 'Feast of St. Martin of Tours',
@@ -57,7 +60,10 @@ export const festivals = [
     schedule: 'Traditionally held on June 24; confirm the current municipal program.',
     description:
       'A neighboring-community celebration in Balayan, not a Taal festival. It is included as a regional day trip and is associated with the town’s feast of St. John the Baptist.',
-    imageUnavailable:
-      'Event photography omitted: Parada ng Lechon takes place in Balayan, not Taal.',
+    image: '/images/balayan-church-context.jpg',
+    imageAlt: 'Historic church in Balayan, Batangas, with decorative streamers',
+    imageCaption: 'Balayan church; place context, not Parada ng Lechon event coverage.',
+    credit: 'Shubert Ciencia, CC BY 2.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Balayan_Batangas.jpg',
   },
 ];

@@ -3,7 +3,6 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const allowedInquiryTypes = new Set(['heritage', 'travel', 'access', 'correction', 'other']);
 
 function respond(request, payload, status, redirectPath) {
   if (request.headers.get('accept')?.includes('application/json')) {
@@ -51,8 +50,6 @@ export async function POST({ request }) {
 
   const name = typeof values.name === 'string' ? values.name.trim() : '';
   const email = typeof values.email === 'string' ? values.email.trim() : '';
-  const subject = typeof values.subject === 'string' ? values.subject.trim() : '';
-  const inquiryType = typeof values.inquiryType === 'string' ? values.inquiryType.trim() : '';
   const message = typeof values.message === 'string' ? values.message.trim() : '';
   const website = typeof values.website === 'string' ? values.website.trim() : '';
 
@@ -60,7 +57,7 @@ export async function POST({ request }) {
     return respond(request, { message: 'The form could not be accepted.' }, 400, '/error');
   }
 
-  if (!name || !email || !subject || !inquiryType || !message) {
+  if (!name || !email || !message) {
     return respond(request, { message: 'Please complete all required fields.' }, 400, '/error');
   }
 
@@ -71,9 +68,7 @@ export async function POST({ request }) {
   if (
     name.length > 120 ||
     email.length > 254 ||
-    subject.length > 160 ||
-    message.length > 5000 ||
-    !allowedInquiryTypes.has(inquiryType)
+    message.length > 5000
   ) {
     return respond(request, { message: 'One or more fields are invalid or too long.' }, 400, '/error');
   }
@@ -99,11 +94,10 @@ export async function POST({ request }) {
       from,
       to,
       replyTo: email,
-      subject: `[Taal visitor inquiry] ${subject}`,
+      subject: '[Taal visitor inquiry]',
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
-        `Inquiry type: ${inquiryType}`,
         '',
         message,
       ].join('\n'),

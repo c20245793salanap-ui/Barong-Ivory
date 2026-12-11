@@ -71,7 +71,12 @@ export const landmarks = [
     description:
       'A heritage home interpreted through the history of Don Leon Apacible and Taal. Check ahead to confirm whether the museum is open to visitors on the day of your trip.',
     location: 'Historic town center, Taal, Batangas',
-    imageUnavailable: 'No verified, openly licensed photograph of this museum was found.',
+    image: '/images/don-leon-museum.jpg',
+    imageAlt: 'Leon Apacible Museum historical marker and museum sign in Taal',
+    imageCaption: 'Historical marker and museum entrance signage.',
+    credit: 'Ralff Nestor Nacor, CC BY-SA 4.0',
+    creditUrl:
+      'https://commons.wikimedia.org/wiki/File:Leon_Apacible_Museum,_Taal,_Batangas,_May_2026.jpg',
     source: tourismSource,
   },
   {
@@ -92,7 +97,11 @@ export const landmarks = [
     description:
       'A small devotional site connected with local Marian tradition. The stories attached to the well are part of community belief; visitors should approach the place with respect.',
     location: 'Near the Caysasay area, Taal, Batangas',
-    imageUnavailable: 'No verified, openly licensed photograph of the well was found.',
+    image: '/images/sta-lucia-wells.jpg',
+    imageAlt: 'Stone Arch and Sacred Wells of Santa Lucia in Caysasay, Taal',
+    imageCaption: 'The monument at the Sta. Lucia Wells in Caysasay.',
+    credit: 'Eric Jam, CC BY-SA 3.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Sta._Lucia_Wells_Caysasay.JPG',
     source: tourismSource,
   },
   {

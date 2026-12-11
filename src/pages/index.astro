@@ -3,7 +3,6 @@ export const prerender = true;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandmarkCard from '../components/LandmarkCard.astro';
-import PhotoGallery from '../components/PhotoGallery.astro';
 import Section from '../components/Section.astro';
 import { landmarks } from '../data/landmarks.js';
 
@@ -125,12 +124,16 @@ const featuredLandmarks = landmarks.slice(0, 3);
     variant="tinted"
   >
     <div class="editorial-grid reveal">
-      <div class="craft-plate" aria-label="Illustrative, non-photographic panel about Batangas balisong heritage">
-        <span class="craft-plate__orbit" aria-hidden="true"></span>
-        <span class="craft-plate__mark" aria-hidden="true">B</span>
-        <p class="eyebrow">Batangas · handwork · memory</p>
-        <p class="craft-plate__quote">A tradition is more than the object it leaves behind.</p>
-        <span class="craft-plate__caption">Illustrative panel · not a photograph of an artisan or workshop</span>
+      <div class="editorial-media">
+        <img
+          src="/images/batangas-balisong.jpg"
+          alt="A craft worker shaping a metal blade at a workshop grinder"
+          loading="lazy"
+          decoding="async"
+        />
+        <small class="editorial-media__credit">
+          <a href="https://commons.wikimedia.org/wiki/File:BALING_SUNGAY.jpg" target="_blank" rel="noreferrer">Melchior22 / Wikimedia Commons, CC BY-SA 4.0</a>
+        </small>
       </div>
       <div class="editorial-copy">
         <p class="eyebrow">A living craft tradition</p>
@@ -145,8 +148,8 @@ const featuredLandmarks = landmarks.slice(0, 3);
           use or make a weapon, nor does it promote products for sale.
         </p>
         <p class="image-availability-note">
-          No verified, openly licensed photograph of a Taal-area balisong artisan was found, so no
-          craft image is substituted here.
+          The photo documents Batangas balisong craftsmanship; its source does not identify this
+          workshop as being in Taal.
         </p>
         <ul class="editorial-list">
           <li>Recognize the people and time behind traditional work.</li>
@@ -192,11 +195,17 @@ const featuredLandmarks = landmarks.slice(0, 3);
 
   <Section variant="dark" eyebrow="Follow the calendar" title="Culture is something you can take part in">
     <div class="editorial-grid editorial-grid--reverse reveal">
-      <div class="festival-feature" aria-label="Typographic panel, not a festival photograph">
-        <span class="festival-feature__overline">A celebration of Taal</span>
-        <span class="festival-feature__title">El<br />Pasubat</span>
-        <span class="festival-feature__caption">Food · local products · shared identity</span>
-        <p>No verified event photograph is available here; this is a typographic panel, not event coverage.</p>
+      <div class="editorial-media">
+        <img
+          src="/images/taal-plaza-festival-context.jpg"
+          alt="Casa Real, the municipal building at Taal's historic town plaza"
+          loading="lazy"
+          decoding="async"
+        />
+        <small class="editorial-media__credit">
+          <span>Town-plaza context; not El Pasubat event coverage. </span>
+          <a href="https://commons.wikimedia.org/wiki/File:Taal,Batangasjf2486_05.JPG" target="_blank" rel="noreferrer">Ramon FVelasquez / Wikimedia Commons, CC BY-SA 3.0</a>
+        </small>
       </div>
       <div class="editorial-copy">
         <p class="eyebrow">Gatherings &amp; observances</p>
@@ -209,16 +218,6 @@ const featuredLandmarks = landmarks.slice(0, 3);
         <a class="button button--light" href="/festivals">Explore the cultural calendar <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </Section>
-
-  <Section
-    id="gallery"
-    eyebrow="A visual archive"
-    title="Through the Lens of Taal"
-    description="A selection of place-specific photographs: architecture, devotional routes, museum objects, and hand-embroidery documented in Taal. Each image links to its source and license."
-    variant="tinted"
-  >
-    <PhotoGallery />
   </Section>
 
   <Section eyebrow="Keep exploring" title="Make room for a slower visit" description="Choose a path through architecture, community celebrations, and practical visitor information.">
