@@ -1,0 +1,93 @@
+<form class="contact-form" action="/api/contact" method="POST" data-contact-form>
+  <div class="contact-form__grid">
+    <label>
+      <span>Full name <b aria-hidden="true">*</b></span>
+      <input name="name" autocomplete="name" required maxlength="120" />
+    </label>
+    <label>
+      <span>Email address <b aria-hidden="true">*</b></span>
+      <input type="email" name="email" autocomplete="email" required maxlength="254" />
+    </label>
+    <label>
+      <span>Subject <b aria-hidden="true">*</b></span>
+      <input name="subject" required maxlength="160" />
+    </label>
+    <label>
+      <span>Inquiry type <b aria-hidden="true">*</b></span>
+      <select name="inquiryType" required>
+        <option value="" selected disabled>Select a topic</option>
+        <option value="heritage">Heritage and landmarks</option>
+        <option value="travel">Travel planning</option>
+        <option value="access">Accessibility</option>
+        <option value="correction">Suggest a correction</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label class="contact-form__message">
+      <span>Message <b aria-hidden="true">*</b></span>
+      <textarea name="message" rows="5" required maxlength="5000"></textarea>
+    </label>
+    <label class="contact-form__honeypot" aria-hidden="true">
+      Leave this field empty
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <div class="contact-form__actions">
+    <button class="button button--primary" type="submit" data-submit-button>
+      <span data-submit-label>Send inquiry</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+    <p class="form-status" role="status" aria-live="polite" data-form-status>
+      Your message is sent only when the email service is configured.
+    </p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const submitButton = form?.querySelector<HTMLButtonElement>('[data-submit-button]');
+  const submitLabel = form?.querySelector<HTMLSpanElement>('[data-submit-label]');
+  const status = form?.querySelector<HTMLParagraphElement>('[data-form-status]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    if (submitButton) submitButton.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+    if (status) {
+      status.textContent = 'Sending your inquiry…';
+      status.classList.remove('is-error', 'is-success');
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(
+          result?.message || 'Email delivery is unavailable. Your inquiry was not sent.',
+        );
+      }
+      form.reset();
+      if (status) {
+        status.textContent = result.message || 'Your inquiry was sent.';
+        status.classList.add('is-success');
+      }
+    } catch (error) {
+      if (status) {
+        status.textContent = error instanceof Error
+          ? error.message
+          : 'The inquiry could not be sent. Please try again later.';
+        status.classList.add('is-error');
+      }
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send inquiry';
+    }
+  });
+</script>

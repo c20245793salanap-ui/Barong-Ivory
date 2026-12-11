@@ -1,0 +1,111 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Plan Your Visit"
+  description="Practical visitor notes for travel to Taal, Batangas, including transport guidance, seasonal considerations, a checklist, and a tourism inquiry form."
+>
+  <PageHeader
+    eyebrow="Before you set out"
+    title="Plan Your Visit"
+    description="Everything you need to experience the heritage and culture of Taal—plus a reminder to confirm current travel and site information locally."
+    number="03"
+  />
+
+  <Section eyebrow="Getting here" title="A few ways to reach Taal">
+    <div class="visit-grid">
+      <article class="visit-card">
+        <span class="visit-card__index">01</span>
+        <h3>From Manila</h3>
+        <p>Intercity buses serve destinations in Batangas, including routes toward Lemery. Check the operator’s current destination, departure point, and timetable before boarding; continue to Taal using local transport.</p>
+      </article>
+      <article class="visit-card">
+        <span class="visit-card__index">02</span>
+        <h3>From Batangas City</h3>
+        <p>Ask at the current transport terminal for services toward Taal or Lemery. Route frequency and transfer points may change, so confirm with the operator on the day of travel.</p>
+      </article>
+      <article class="visit-card">
+        <span class="visit-card__index">03</span>
+        <h3>Public transportation</h3>
+        <p>Jeepneys and tricycles provide local connections in the area. Ask the driver about the exact stop, fare, and return options before starting a trip.</p>
+      </article>
+      <article class="visit-card">
+        <span class="visit-card__index">04</span>
+        <h3>Private vehicle</h3>
+        <p>Use a current navigation app for a route to Taal’s town center. Allow time for traffic and parking, and avoid blocking church entrances, residents’ driveways, or narrow heritage streets.</p>
+      </article>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Weather & timing"
+    title="Choose a season, then check the forecast"
+    variant="tinted"
+  >
+    <div class="intro-grid">
+      <p class="intro-grid__lead">
+        Taal is best explored at a pace that leaves room for shade, water, and a change of plans.
+      </p>
+      <div class="intro-grid__text">
+        <p>
+          The Philippines has wetter and drier parts of the year, but local conditions vary and
+          heavy rain can affect travel at any time. Check PAGASA forecasts and local advisories
+          close to your visit, especially during the rainy and typhoon seasons.
+        </p>
+        <p>
+          Cooler, drier days can be more comfortable for walking the historic center. Festival
+          programs are set locally and may shift each year; do not book around an unconfirmed date.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section eyebrow="Local information" title="Confirm details with local hosts">
+    <div class="callout">
+      <div>
+        <h2>Opening hours and office details can change.</h2>
+        <p>
+          This guide could not verify current local tourism office hours, an office address, or a
+          public tourism-office phone number. Please confirm with the Municipality of Taal or the
+          relevant site before traveling. The local tourism website lists Casas de Taal Tours for
+          guided-tour inquiries at <a href="tel:+639171479928">0917-147-9928</a> or
+          <a href="tel:+63437404060">(043) 740-4060</a>; confirm availability directly.
+        </p>
+      </div>
+      <a class="button button--primary" href="https://taal.ph/" target="_blank" rel="noreferrer">
+        Visit local tourism site <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </Section>
+
+  <Section eyebrow="Before you leave" title="A considerate visitor checklist" variant="tinted">
+    <div class="checklist-grid">
+      <div class="checklist-item">Comfortable walking shoes for uneven streets and steps</div>
+      <div class="checklist-item">Reusable drinking water and sun protection</div>
+      <div class="checklist-item">A camera—and permission before photographing residents</div>
+      <div class="checklist-item">Appropriate attire for churches and devotional spaces</div>
+      <div class="checklist-item">Cash for local transport where digital payment is unavailable</div>
+      <div class="checklist-item">Respect for residents, local customs, and heritage structures</div>
+    </div>
+  </Section>
+
+  <Section id="inquiry" eyebrow="Tourism inquiry" title="Ask a question or suggest a correction">
+    <div class="form-section">
+      <div class="form-section__intro">
+        <h2>Help keep this guide useful.</h2>
+        <p>
+          Use the form for general visitor questions or corrections. This independent guide is not
+          an official municipal service. Email delivery is available only after the site owner
+          configures the Resend environment variables.
+        </p>
+      </div>
+      <ContactForm />
+    </div>
+  </Section>
+</BaseLayout>
