@@ -1,0 +1,207 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks.js';
+
+const featuredLandmarks = landmarks.slice(0, 3);
+---
+
+<BaseLayout
+  title="Taal Heritage Town"
+  description="Explore Taal, Batangas through its heritage architecture, living traditions, balisong craft, embroidery, landmarks, and cultural calendar."
+>
+  <section class="hero" data-home-hero aria-labelledby="home-title">
+    <img
+      class="hero__image"
+      src="/images/taal-basilica.jpg"
+      alt="Basilica of St. Martin of Tours rising above Taal’s historic town center"
+      fetchpriority="high"
+    />
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__content">
+      <div class="hero__copy">
+        <p class="eyebrow" data-hero-item>Batangas · Philippines</p>
+        <h1 id="home-title" data-hero-item>Taal Heritage Town</h1>
+        <p class="hero__subtitle" data-hero-item>
+          Where Filipino heritage, craftsmanship, and history live on.
+        </p>
+        <p class="hero__description" data-hero-item>
+          Walk the old streets of Taal and discover the homes, sacred places, and skills that
+          continue to shape a community’s sense of place.
+        </p>
+        <div class="hero__actions" data-hero-item>
+          <a class="button button--primary" href="/landmarks">
+            Explore heritage <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button--light" href="/visit">Discover Taal</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__stamp" aria-hidden="true">Pamana<br />at alaala</div>
+    <small class="hero__credit">
+      Photo: <a href="https://commons.wikimedia.org/wiki/File:Basilica_of_Taal-front.JPG" target="_blank" rel="noreferrer">Cesarcambay / Wikimedia Commons, CC BY 3.0</a>
+    </small>
+  </section>
+
+  <Section eyebrow="A town shaped by memory" title="A heritage landscape, still lived in">
+    <div class="intro-grid">
+      <p class="intro-grid__lead">
+        Taal’s history is not held in one building. It lives in streets, homes, craft, faith, and
+        the people who care for them.
+      </p>
+      <div class="intro-grid__text">
+        <p>
+          Set in Batangas, Taal is known for its historic townscape and closely layered cultural
+          stories. Its church heritage, ancestral houses, and museums offer visitors a way to learn
+          how local and national histories meet.
+        </p>
+        <p>
+          This guide also makes room for living traditions: the patient artistry behind Batangas
+          balisong-making, the fine handwork of barong embroidery, and the community celebrations
+          that bring neighbors together.
+        </p>
+        <a class="text-link" href="/visit">Plan a thoughtful visit <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Begin your walk"
+    title="Landmarks with stories to tell"
+    description="A first look at the places that help make Taal’s historic center distinctive. Check local access and opening information before setting out."
+    variant="tinted"
+  >
+    <div class="card-grid">
+      {featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+    <div class="button-row">
+      <a class="button button--primary" href="/landmarks">View all landmarks <span aria-hidden="true">↗</span></a>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Batangas craft"
+    title="The balisong: a story of skilled making"
+    description="An object of material culture, approached through craft history and community identity—not as a weapon guide or a product catalogue."
+    variant="tinted"
+  >
+    <div class="editorial-grid reveal">
+      <div class="craft-plate" aria-label="Decorative craft panel about Batangas balisong heritage">
+        <span class="craft-plate__orbit" aria-hidden="true"></span>
+        <span class="craft-plate__mark" aria-hidden="true">B</span>
+        <p class="eyebrow">Batangas · handwork · memory</p>
+        <p class="craft-plate__quote">A tradition is more than the object it leaves behind.</p>
+        <span class="craft-plate__caption">Knowledge carried by makers and communities</span>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">A living craft tradition</p>
+        <h2>Precision, patience, and inherited knowledge.</h2>
+        <p>
+          Batangas is closely associated with balisong craftsmanship. Its cultural story can be
+          understood through the skills of makers, the shaping of materials, and the knowledge
+          passed between generations.
+        </p>
+        <p>
+          This guide presents balisong-making as heritage and artistry. It does not explain how to
+          use or make a weapon, nor does it promote products for sale.
+        </p>
+        <ul class="editorial-list">
+          <li>Recognize the people and time behind traditional work.</li>
+          <li>Learn about craft without reducing it to a souvenir.</li>
+          <li>Support respectful preservation of skills and cultural context.</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Embroidery & the barong"
+    title="Fine handwork, worn with meaning"
+    description="Traditional Filipino embroidery and barong craftsmanship connect material, artistry, and identity."
+  >
+    <div class="editorial-grid editorial-grid--reverse reveal">
+      <div class="editorial-media">
+        <img
+          src="/images/barong-textile.jpg"
+          alt="Traditional barong textile detail, illustrating Filipino embroidery and handwork"
+          loading="lazy"
+          decoding="async"
+        />
+        <small class="editorial-media__credit">
+          <a href="https://commons.wikimedia.org/wiki/File:Barong_tagalog_October_4_2026_Cloth_from_the_Philippines.jpg" target="_blank" rel="noreferrer">P1898 / Wikimedia Commons, CC BY 4.0</a>
+        </small>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">A practice worth preserving</p>
+        <h2>Threads that carry skill and story.</h2>
+        <p>
+          The barong’s delicate fabric and embroidery celebrate the patience of skilled hands.
+          Motifs, materials, and methods vary; each piece reflects choices made by its maker and the
+          traditions they carry forward.
+        </p>
+        <p>
+          These techniques belong to a wider Filipino heritage. Learning about them means valuing
+          fine handwork, respecting artisans, and supporting the continuity of traditional skills.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="dark" eyebrow="Follow the calendar" title="Culture is something you can take part in">
+    <div class="editorial-grid editorial-grid--reverse reveal">
+      <div class="editorial-media">
+        <img
+          src="/images/caysasay-shrine.jpg"
+          alt="Our Lady of Caysasay Church, a place of worship in Taal"
+          loading="lazy"
+          decoding="async"
+        />
+        <small class="editorial-media__credit">
+          <a href="https://commons.wikimedia.org/wiki/File:Our_Lady_of_Caysasay_Church,_Taal,_Batangas.jpg" target="_blank" rel="noreferrer">Ralff Nestor Nacor / Wikimedia Commons, CC BY-SA 4.0</a>
+        </small>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Gatherings &amp; observances</p>
+        <h2>Visit with curiosity. Join with care.</h2>
+        <p>
+          El Pasubat, parish feasts, and seasonal observances each reveal a different part of local
+          identity. Dates and programs can change, so use the calendar as a starting point and
+          confirm details with organizers before travel.
+        </p>
+        <a class="button button--light" href="/festivals">Explore the cultural calendar <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section eyebrow="Keep exploring" title="Make room for a slower visit" description="Choose a path through architecture, community celebrations, and practical visitor information.">
+    <div class="visit-grid">
+      <a class="visit-card" href="/landmarks">
+        <span class="visit-card__index">01</span>
+        <h3>Heritage &amp; landmarks</h3>
+        <p>Meet the churches, homes, museums, and historic routes of Taal.</p>
+        <span class="text-link">Explore places ↗</span>
+      </a>
+      <a class="visit-card" href="/festivals">
+        <span class="visit-card__index">02</span>
+        <h3>Festivals &amp; cultural calendar</h3>
+        <p>Find community celebrations, observances, and guidance for attending respectfully.</p>
+        <span class="text-link">Browse the calendar ↗</span>
+      </a>
+      <a class="visit-card" href="/visit">
+        <span class="visit-card__index">03</span>
+        <h3>Visitor guide</h3>
+        <p>Plan your route, prepare for the weather, and travel with consideration.</p>
+        <span class="text-link">Plan a visit ↗</span>
+      </a>
+      <a class="visit-card" href="/visit#inquiry">
+        <span class="visit-card__index">04</span>
+        <h3>Ask a question</h3>
+        <p>Send a tourism inquiry or suggest a correction to this independent guide.</p>
+        <span class="text-link">Get in touch ↗</span>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>
