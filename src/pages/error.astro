@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Inquiry Could Not Be Sent"
+  description="Information about a tourism inquiry that could not be delivered."
+>
+  <section class="status-page">
+    <div class="status-page__inner reveal">
+      <p class="eyebrow">Please try another way</p>
+      <h1>Your inquiry was not sent.</h1>
+      <p>
+        The email service is unavailable or not configured. No message has been confirmed as
+        delivered. Please try again later or contact a local tourism source directly.
+      </p>
+      <div class="button-row">
+        <a class="button button--primary" href="/visit#inquiry">Return to the inquiry form</a>
+        <a class="button button--primary" href="https://taal.ph/" target="_blank" rel="noreferrer">Local tourism site ↗</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

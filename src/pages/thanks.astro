@@ -1,0 +1,22 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Inquiry Accepted"
+  description="Confirmation page for a tourism inquiry to Taal Heritage Town."
+>
+  <section class="status-page">
+    <div class="status-page__inner reveal">
+      <p class="eyebrow">Salamat</p>
+      <h1>Thank you for reaching out.</h1>
+      <p>
+        If you arrived here after submitting the form, the email service accepted your inquiry.
+        This page by itself does not confirm a submission.
+      </p>
+      <a class="button button--primary" href="/">Return to the guide <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

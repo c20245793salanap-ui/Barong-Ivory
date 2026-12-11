@@ -33,10 +33,11 @@ entries distinguish Taal-specific observances from the nearby Balayan celebratio
 - Accessible mobile navigation, visible focus states, and reduced-motion support
 - Scroll-triggered transitions and a page progress indicator
 - A tourism inquiry form with client-side required-field and email validation
+- A Resend endpoint with server-side validation, a honeypot, bounded fields, and truthful delivery status
 - Locally stored photographs with visible photographer/license attribution
 
-Email delivery is optional and isolated on the `feat/resend-contact` branch. In the core version,
-the form reports that no inquiry was sent when no endpoint is available.
+This branch (`feat/resend-contact`) adds optional server-side email delivery. The core site is
+available on `main` as a static build without an email endpoint.
 
 ## Project structure
 
@@ -56,9 +57,13 @@ src/
 ├── layouts/
 │   └── BaseLayout.astro
 ├── pages/
+│   ├── api/
+│   │   └── contact.js
+│   ├── error.astro
 │   ├── festivals.astro
 │   ├── index.astro
 │   ├── landmarks.astro
+│   ├── thanks.astro
 │   └── visit.astro
 ├── scripts/
 │   └── animations.js
@@ -82,19 +87,20 @@ npm run build
 npm run preview
 ```
 
-The production build is static and output to `dist/`. The optional contact-delivery branch adds the
-Vercel adapter and server endpoint.
+The content pages are prerendered to `dist/`; the contact endpoint runs on demand through the
+Vercel adapter.
 
-## Optional Resend email (`feat/resend-contact`)
+## Resend email
 
-The core site builds without email credentials. To enable the server endpoint, switch to
-`feat/resend-contact`. Without configuration the endpoint reports that email was not sent.
+Email delivery is optional. If credentials are absent or Resend rejects the request, the endpoint
+reports that the inquiry was not sent; it never returns a success-shaped fallback.
 
 1. Copy `.env.example` to `.env`.
 2. Set `RESEND_API_KEY` to a Resend API key.
 3. Set `CONTACT_FROM_EMAIL` to a sender address verified for your Resend account.
 4. Set `CONTACT_TO_EMAIL` to the inbox that should receive inquiries.
-5. Restart the dev server and test the form.
+5. Restart the dev server and test the form. The success page is shown only after Resend accepts
+   the request.
 
 Never commit `.env` or paste a real API key into source control. For Vercel, add all three values
 in **Project Settings → Environment Variables** for the relevant deployment environments, then
@@ -105,7 +111,7 @@ redeploy. The example sender/inbox values are placeholders and must be replaced.
 1. Push the project to a GitHub repository you control.
 2. Import that repository in Vercel and keep the Astro framework preset.
 3. Set the project root to this folder if the repository contains other folders.
-4. Add Resend variables only if enabling email delivery.
+4. Add the Resend variables in **Project Settings → Environment Variables**.
 5. Deploy and test `/`, `/landmarks`, `/festivals`, `/visit`, and `/api/contact`.
 
 The repository and live deployment URLs are intentionally left as placeholders until the owner
