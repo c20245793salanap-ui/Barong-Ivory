@@ -1,0 +1,49 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import Section from '../components/Section.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<BaseLayout
+  title="Festivals & Cultural Celebrations"
+  description="Learn about Taal-specific celebrations, religious observances, and nearby Batangas events, with schedules to confirm locally."
+>
+  <PageHeader
+    eyebrow="Gatherings · devotion · identity"
+    title="Festivals & Cultural Celebrations"
+    description="Experience the traditions and celebrations that bring Taal’s cultural identity to life. This calendar distinguishes town observances from events in neighboring communities."
+    number="02"
+  />
+  <Section>
+    <p class="collection-note">
+      Dates and programs can change. No unverified procession routes or current-year schedules are
+      published here; confirm details with the municipality, parish, or event organizers before travel.
+    </p>
+    <div class="festival-grid">
+      {festivals.map((festival) => <FestivalCard festival={festival} />)}
+    </div>
+  </Section>
+
+  <Section
+    id="visitor-etiquette"
+    eyebrow="A guest in someone’s home"
+    title="Visitor etiquette & travel care"
+    description="Heritage is lived in, prayed in, and cared for. A few considerate choices help protect that relationship."
+    variant="tinted"
+  >
+    <div class="etiquette-grid">
+      <article class="etiquette-item"><h3>Respect places of worship</h3><p>Keep quiet during services, follow posted guidance, and do not interrupt worshippers for photographs.</p></article>
+      <article class="etiquette-item"><h3>Dress with care</h3><p>Choose modest attire when entering churches and other religious spaces; follow local requests.</p></article>
+      <article class="etiquette-item"><h3>Ask before photographing people</h3><p>Get permission from residents, artisans, and event participants before taking or sharing portraits.</p></article>
+      <article class="etiquette-item"><h3>Protect ancestral homes</h3><p>Do not enter private property, touch fragile features, or lean on historic walls and displays.</p></article>
+      <article class="etiquette-item"><h3>Leave no trace</h3><p>Carry your litter out and use public paths and facilities responsibly.</p></article>
+      <article class="etiquette-item"><h3>Support preservation</h3><p>Choose locally guided interpretation where available and respect the work of heritage caretakers.</p></article>
+      <article class="etiquette-item"><h3>Follow event guidance</h3><p>Use official routes, observe crowd instructions, and be patient when streets are busy.</p></article>
+      <article class="etiquette-item"><h3>Check before you go</h3><p>Confirm current dates, access, and opening hours with local organizers or the site itself.</p></article>
+    </div>
+  </Section>
+</BaseLayout>

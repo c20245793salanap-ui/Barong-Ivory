@@ -1,0 +1,36 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout
+  title="Heritage & Landmarks"
+  description="A guide to Taal, Batangas landmarks, ancestral houses, museums, sacred places, and historic routes."
+>
+  <PageHeader
+    eyebrow="Architecture · memory · place"
+    title="Heritage & Landmarks"
+    description="Discover the stories, architecture, and cultural treasures of Taal. Access to private homes and museums can change; confirm before visiting."
+    number="01"
+  />
+  <Section>
+    <p class="collection-note">
+      Landmark descriptions are concise visitor introductions, not a substitute for local guides or
+      site interpretation. Historical details and opening arrangements should be checked with the
+      listed local tourism source.
+    </p>
+    <div class="card-grid">
+      {landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+    <p class="source-note">
+      Reference for place names and visitor information:
+      <a href="https://taal.ph/places-to-visit/" target="_blank" rel="noreferrer">Taal tourism — Places to Visit</a>.
+      Confirm access and hours directly with each site.
+    </p>
+  </Section>
+</BaseLayout>

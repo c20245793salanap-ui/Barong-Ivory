@@ -1,0 +1,37 @@
+---
+interface Props {
+  landmark: {
+    name: string;
+    category: string;
+    description: string;
+    location?: string;
+    image: string;
+    imageAlt: string;
+    imageCaption?: string;
+    credit: string;
+    creditUrl: string;
+    source: string;
+  };
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="story-card reveal">
+  <figure class="story-card__media">
+    <img src={landmark.image} alt={landmark.imageAlt} loading="lazy" decoding="async" />
+    <span class="story-card__category">{landmark.category}</span>
+    <figcaption class="image-credit">
+      {landmark.imageCaption && <span>{landmark.imageCaption} </span>}
+      <a href={landmark.creditUrl} target="_blank" rel="noreferrer">Photo: {landmark.credit}</a>
+    </figcaption>
+  </figure>
+  <div class="story-card__body">
+    <p class="story-card__location">{landmark.location}</p>
+    <h2>{landmark.name}</h2>
+    <p>{landmark.description}</p>
+    <a class="text-link" href={landmark.source ?? '/visit#visitor-etiquette'}>
+      Visiting notes <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>
