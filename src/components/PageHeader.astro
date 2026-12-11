@@ -1,0 +1,22 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  number?: string;
+}
+
+const { eyebrow = 'A guide to Taal', title, description, number } = Astro.props;
+---
+
+<section class="page-intro" data-page-intro>
+  <div class="page-intro__line" aria-hidden="true" data-page-decoration></div>
+  <div class="site-shell page-intro__inner">
+    <div>
+      <p class="eyebrow" data-page-eyebrow>{eyebrow}</p>
+      <h1 class="page-intro__title" data-page-title>{title}</h1>
+      <p class="page-intro__description" data-page-description>{description}</p>
+    </div>
+    {number && <span class="page-intro__number" aria-hidden="true" data-page-decoration>{number}</span>}
+  </div>
+</section>

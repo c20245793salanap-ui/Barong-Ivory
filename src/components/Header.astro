@@ -1,0 +1,95 @@
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/', label: 'The town' },
+  { href: '/landmarks', label: 'Landmarks' },
+  { href: '/festivals', label: 'Celebrations' },
+  { href: '/visit', label: 'Plan a visit' },
+];
+---
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Taal Heritage Town home">
+      <span class="brand__seal" aria-hidden="true">T</span>
+      <span class="brand__wordmark">
+        <span>Taal</span>
+        <span class="brand__descriptor">Heritage town</span>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="primary-navigation"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+      data-menu-toggle
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class:list={[
+            'primary-navigation__link',
+            { 'is-active': currentPath === href || (href !== '/' && currentPath.startsWith(href)) },
+          ]}
+          aria-current={currentPath === href ? 'page' : undefined}
+        >
+          {label}
+        </a>
+      ))}
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <span data-theme-label>Light</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const navigation = document.querySelector('#primary-navigation');
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeLabel = document.querySelector('[data-theme-label]');
+
+  menuToggle?.addEventListener('click', () => {
+    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!expanded));
+    menuToggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+    navigation?.classList.toggle('is-open', !expanded);
+  });
+
+  navigation?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      menuToggle?.setAttribute('aria-label', 'Open navigation menu');
+      navigation.classList.remove('is-open');
+    });
+  });
+
+  const setThemeLabel = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    themeLabel?.replaceChildren(document.createTextNode(isDark ? 'Dark' : 'Light'));
+    themeToggle?.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
+  };
+
+  setThemeLabel();
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    try {
+      localStorage.setItem('taal-theme', isDark ? 'dark' : 'light');
+    } catch (error) {
+      console.warn('Theme preference could not be saved in this browser.', error);
+    }
+    setThemeLabel();
+  });
+</script>

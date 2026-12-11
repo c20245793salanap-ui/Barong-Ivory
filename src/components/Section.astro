@@ -1,0 +1,24 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  variant?: 'default' | 'tinted' | 'dark';
+}
+
+const { id, eyebrow, title, description, variant = 'default' } = Astro.props;
+---
+
+<section id={id} class:list={['content-section', `content-section--${variant}`]}>
+  <div class="site-shell">
+    {(eyebrow || title || description) && (
+      <header class="section-heading reveal">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {title && <h2>{title}</h2>}
+        {description && <p class="section-heading__description">{description}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>
