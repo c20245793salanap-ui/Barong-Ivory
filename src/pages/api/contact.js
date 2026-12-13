@@ -1,3 +1,4 @@
+import { env as runtimeEnv } from 'node:process';
 import { Resend } from 'resend';
 
 export const prerender = false;
@@ -73,11 +74,12 @@ export async function POST({ request }) {
     return respond(request, { message: 'One or more fields are invalid or too long.' }, 400, '/error');
   }
 
-  const apiKey = import.meta.env.RESEND_API_KEY;
-  const from = import.meta.env.CONTACT_FROM_EMAIL;
-  const to = import.meta.env.CONTACT_TO_EMAIL;
+  const apiKey = runtimeEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
+  const from = runtimeEnv.CONTACT_FROM_EMAIL || import.meta.env.CONTACT_FROM_EMAIL;
+  const to = runtimeEnv.CONTACT_TO_EMAIL || import.meta.env.CONTACT_TO_EMAIL;
+  const placeholderConfig = /your_resend_api_key|your[_ -]?email|example\.com|placeholder/i;
 
-  if (!apiKey || !from || !to) {
+  if (!apiKey || !from || !to || placeholderConfig.test(apiKey) || placeholderConfig.test(to)) {
     return respond(
       request,
       { message: 'Email delivery is not configured. Your inquiry was not sent.' },
@@ -114,9 +116,12 @@ export async function POST({ request }) {
 
   if (result.error) {
     console.error('Resend rejected an inquiry:', result.error.message);
+    const message = /domain is not verified/i.test(result.error.message)
+      ? 'Email delivery is not configured: verify the sending domain with Resend before trying again.'
+      : 'The email service could not accept your inquiry. Please try again later.';
     return respond(
       request,
-      { message: 'The email service could not accept your inquiry. Please try again later.' },
+      { message },
       502,
       '/error',
     );
@@ -124,7 +129,7 @@ export async function POST({ request }) {
 
   return respond(
     request,
-    { message: 'Your inquiry was accepted by the email service.' },
+    { message: "Message sent successfully! Thank you for contacting me. I'll get back to you soon." },
     200,
     '/thanks',
   );
