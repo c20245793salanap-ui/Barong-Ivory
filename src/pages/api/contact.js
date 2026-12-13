@@ -118,7 +118,9 @@ export async function POST({ request }) {
     console.error('Resend rejected an inquiry:', result.error.message);
     const message = /domain is not verified/i.test(result.error.message)
       ? 'Email delivery is not configured: verify the sending domain with Resend before trying again.'
-      : 'The email service could not accept your inquiry. Please try again later.';
+      : /api key is invalid|invalid api key|unauthorized/i.test(result.error.message)
+        ? 'Email delivery is not configured: the Resend API key is invalid. Update the server environment and try again.'
+        : 'The email service could not accept your inquiry. Please try again later.';
     return respond(
       request,
       { message },
