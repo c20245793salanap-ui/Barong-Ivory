@@ -99,8 +99,8 @@ reports that the inquiry was not sent; it never returns a success-shaped fallbac
 1. Copy `.env.example` to `.env`.
 2. Set `RESEND_API_KEY` to a Resend API key.
 3. Set `CONTACT_TO_EMAIL` to the inbox that should receive inquiries.
-4. Restart the dev server and test the form. The success page is shown only after Resend accepts
-   the request.
+4. Restart the dev server and test the form. After Resend accepts the request, the form redirects
+   to this project's `main` branch commits on GitHub.
 
 If `CONTACT_FROM_EMAIL` is not set, the endpoint uses Resend's `onboarding@resend.dev` test sender.
 Resend only permits that test sender to deliver to a recipient verified in your Resend account.

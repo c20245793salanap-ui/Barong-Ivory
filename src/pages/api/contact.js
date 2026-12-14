@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const successRedirect = 'https://github.com/c20245793salanap-ui/Barong-Ivory/commits/main';
 
 function respond(request, payload, status, redirectPath) {
   if (request.headers.get('accept')?.includes('application/json')) {
@@ -144,8 +145,11 @@ export async function POST({ request }) {
 
   return respond(
     request,
-    { message: "Message sent successfully! Thank you for contacting me. I'll get back to you soon." },
+    {
+      message: "Message sent successfully! Thank you for contacting me. I'll get back to you soon.",
+      redirectUrl: successRedirect,
+    },
     200,
-    '/thanks',
+    successRedirect,
   );
 }

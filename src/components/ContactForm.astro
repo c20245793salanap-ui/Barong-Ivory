@@ -58,7 +58,7 @@
           result?.message || 'Email delivery is unavailable. Your inquiry was not sent.',
         );
       }
-      window.location.assign('/thanks');
+      window.location.assign(result?.redirectUrl || '/thanks');
     } catch (error) {
       if (status) {
         status.textContent = error instanceof Error
