@@ -1,0 +1,1834 @@
+---
+export const prerender = true;
+
+import '../styles/global.css';
+
+const messages = [
+  {
+    id: 'mara',
+    folder: 'inbox',
+    category: 'primary',
+    sender: 'Mara Velasco',
+    email: 'mara.velasco@example.com',
+    initials: 'MV',
+    subject: 'Best time to visit the Basilica?',
+    preview: 'Hello! We are planning a weekend visit to Taal and would love to know...',
+    date: '10:42 AM',
+    body: `Hello!\n\nWe are planning a weekend visit to Taal and would love to know the best time to see the Basilica and historic center. Is the town easy to explore on foot?\n\nThank you,\nMara`,
+    unread: true,
+    starred: true,
+  },
+  {
+    id: 'adrian',
+    folder: 'inbox',
+    category: 'primary',
+    sender: 'Adrian Santos',
+    email: 'adrian.santos@example.com',
+    initials: 'AS',
+    subject: 'Question about Casa Villavicencio',
+    preview: 'Do visitors need to arrange a visit before going to the Wedding Gift House?',
+    date: '9:18 AM',
+    body: `Hi,\n\nDo visitors need to arrange a visit before going to the Wedding Gift House? I want to make sure we respect the site's visiting arrangements.\n\nBest,\nAdrian`,
+    unread: true,
+    starred: false,
+  },
+  {
+    id: 'leah',
+    folder: 'inbox',
+    category: 'primary',
+    sender: 'Leah Mendoza',
+    email: 'leah.mendoza@example.com',
+    initials: 'LM',
+    subject: 'Burdang Taal craft demonstrations',
+    preview: 'Is there a place in town where visitors can learn more about local embroidery?',
+    date: 'Yesterday',
+    body: `Good afternoon,\n\nIs there a place in town where visitors can learn more about Burdang Taal or see local embroidery? We would be happy to support local artisans.\n\nThank you,\nLeah`,
+    unread: false,
+    starred: false,
+  },
+  {
+    id: 'guide-update',
+    folder: 'inbox',
+    category: 'updates',
+    sender: 'Taal Heritage Guide',
+    email: 'updates@example.com',
+    initials: 'TG',
+    subject: 'Your sample inbox is ready',
+    preview: 'This inbox preview uses fictional messages and is not connected to Gmail.',
+    date: 'Yesterday',
+    body: `Welcome to the sample inbox.\n\nThis page is a visual demo only. It does not read or send Gmail messages, and the sample conversations are fictional.`,
+    unread: false,
+    starred: false,
+  },
+  {
+    id: 'community',
+    folder: 'inbox',
+    category: 'forums',
+    sender: 'Taal Visitor Notes',
+    email: 'community@example.com',
+    initials: 'TV',
+    subject: 'Community tips for a thoughtful visit',
+    preview: 'A few reminders for exploring the town respectfully...',
+    date: 'Mon',
+    body: `A few reminders for exploring the town respectfully:\n\n• Check local opening information before your visit.\n• Admire private homes from public streets.\n• Ask before photographing residents.`,
+    unread: false,
+    starred: true,
+  },
+  {
+    id: 'sent',
+    folder: 'sent',
+    category: 'primary',
+    sender: 'Me',
+    email: 'guide@example.com',
+    initials: 'TG',
+    subject: 'Re: Planning your visit to Taal',
+    preview: 'Thanks for your thoughtful question. Please confirm current details locally...',
+    date: 'Tue',
+    body: `Thanks for your thoughtful question.\n\nPlease confirm current opening details directly with the relevant site before traveling. Enjoy your visit to Taal!`,
+    unread: false,
+    starred: false,
+  },
+  {
+    id: 'draft',
+    folder: 'drafts',
+    category: 'primary',
+    sender: 'Draft',
+    email: '',
+    initials: 'D',
+    subject: 'Visitor information',
+    preview: 'Remember to check current opening details before your visit...',
+    date: 'Sun',
+    body: `Remember to check current opening details before your visit.`,
+    unread: false,
+    starred: false,
+  },
+];
+
+const unreadCount = messages.filter((message) => message.folder === 'inbox' && message.unread).length;
+const starredCount = messages.filter((message) => message.starred).length;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f0e6" />
+    <meta
+      name="description"
+      content="A visual-only sample inbox for Taal Heritage Town visitor inquiries."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Sample Inbox | Taal Heritage Town</title>
+    <script is:inline>
+      (() => {
+        let preference = null;
+        try {
+          preference = localStorage.getItem('taal-theme');
+        } catch {
+          preference = null;
+        }
+        const dark = preference
+          ? preference === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body class="mail-demo-page">
+    <a class="skip-link" href="#inbox-main">Skip to inbox</a>
+    <div class="mail-app" data-mail-app>
+      <aside class="mail-sidebar" data-mail-sidebar>
+        <div class="mail-brand">
+          <a class="mail-brand__link" href="/" aria-label="Back to Taal Heritage Town">
+            <span class="mail-brand__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 6.5 12 13l9-6.5M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5Z" /></svg>
+            </span>
+            <span class="mail-brand__text">Mail <small>inbox preview</small></span>
+          </a>
+          <span class="demo-chip">DEMO</span>
+        </div>
+
+        <button class="compose-button" type="button" data-compose>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>Compose</span>
+        </button>
+
+        <nav class="mail-folders" aria-label="Mailbox folders">
+          <button class="mail-folder is-active" type="button" data-folder-filter="inbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 14h4l1.5 2h5L16 14h4" /></svg>
+            <span>Inbox</span>
+            <span class="folder-count" data-inbox-count>{unreadCount}</span>
+          </button>
+          <button class="mail-folder" type="button" data-folder-filter="starred">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" /></svg>
+            <span>Starred</span>
+            <span class="folder-count" data-starred-count>{starredCount}</span>
+          </button>
+          <button class="mail-folder" type="button" data-folder-filter="snoozed">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></svg>
+            <span>Snoozed</span>
+          </button>
+          <button class="mail-folder" type="button" data-folder-filter="sent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-7 18-3-8-8-2Z" /><path d="m11 13 5-5" /></svg>
+            <span>Sent</span>
+          </button>
+          <button class="mail-folder" type="button" data-folder-filter="drafts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+            <span>Drafts</span>
+            <span class="folder-count">1</span>
+          </button>
+        </nav>
+
+        <div class="mail-labels">
+          <div class="mail-labels__heading">
+            <span>Labels</span>
+            <span aria-hidden="true">+</span>
+          </div>
+          <button class="mail-folder mail-folder--label" type="button" data-folder-filter="inbox">
+            <span class="label-dot" aria-hidden="true"></span>
+            <span>Visitor inquiries</span>
+          </button>
+        </div>
+
+        <div class="mail-sidebar__bottom">
+          <div class="demo-status"><span aria-hidden="true"></span> Sample workspace</div>
+          <p>Not connected to Gmail. Sample messages only.</p>
+          <a href="/">← Back to Taal guide</a>
+        </div>
+      </aside>
+
+      <main class="mail-main" id="inbox-main">
+        <header class="mail-topbar">
+          <button
+            class="icon-button sidebar-toggle"
+            type="button"
+            aria-label="Open mailbox navigation"
+            aria-expanded="false"
+            data-sidebar-toggle
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <form class="mail-search" role="search" data-search-form>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+            <input
+              type="search"
+              name="q"
+              placeholder="Search mail"
+              aria-label="Search sample messages"
+              data-mail-search
+            />
+            <button class="search-clear" type="button" aria-label="Clear search" data-clear-search hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </form>
+          <div class="mail-topbar__actions">
+            <span class="demo-chip demo-chip--top">SAMPLE</span>
+            <button
+              class="icon-button quick-compose"
+              type="button"
+              aria-label="Compose a sample message"
+              data-compose
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="Toggle dark theme" data-demo-theme-toggle>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+            </button>
+            <span class="mail-user-avatar" aria-label="Taal guide sample profile">TG</span>
+          </div>
+        </header>
+
+        <div class="mail-content">
+          <div class="demo-notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+            <p><strong>Visual demo only.</strong> These are fictional messages; this page does not read or send Gmail.</p>
+          </div>
+
+          <section class="mail-panel" aria-label="Sample email inbox">
+            <div class="mail-panel__heading">
+              <div>
+                <p class="mail-eyebrow">Taal Heritage Guide</p>
+                <h1 data-folder-title>Inbox</h1>
+              </div>
+              <span class="mail-panel__hint">A sample view of visitor inquiries</span>
+            </div>
+
+            <div class="mail-toolbar">
+              <label class="select-all">
+                <input type="checkbox" aria-label="Select all visible messages" data-select-all />
+                <span class="checkmark" aria-hidden="true"></span>
+              </label>
+              <button class="icon-button" type="button" aria-label="Reset sample inbox" title="Reset sample inbox" data-reset-view>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9m0 0V4m0 5h5m-5 4a8 8 0 0 0 14 4l2-2m0 0v5m0-5h-5" /></svg>
+              </button>
+              <span class="selection-status" aria-live="polite" data-selection-status></span>
+              <span class="mail-result-count" data-result-count></span>
+            </div>
+
+            <div class="mail-tabs" role="tablist" aria-label="Inbox categories" data-mail-tabs>
+              <button class="mail-tab is-active" type="button" role="tab" aria-selected="true" data-category-filter="primary">
+                <span class="tab-icon tab-icon--primary" aria-hidden="true"></span>
+                Primary
+              </button>
+              <button class="mail-tab" type="button" role="tab" aria-selected="false" data-category-filter="updates">
+                <span class="tab-icon tab-icon--updates" aria-hidden="true"></span>
+                Updates
+              </button>
+              <button class="mail-tab" type="button" role="tab" aria-selected="false" data-category-filter="forums">
+                <span class="tab-icon tab-icon--forums" aria-hidden="true"></span>
+                Forums
+              </button>
+            </div>
+
+            <div class="mail-list" data-mail-list>
+              {messages.map((message) => (
+                <article
+                  class:list={['message-row', { 'is-unread': message.unread }]}
+                  data-message-row
+                  data-message-id={message.id}
+                  data-folder={message.folder}
+                  data-category={message.category}
+                  data-starred={message.starred ? 'true' : 'false'}
+                  data-unread={message.unread ? 'true' : 'false'}
+                  data-sender={message.sender}
+                  data-email={message.email}
+                  data-subject={message.subject}
+                  data-date={message.date}
+                  data-body={message.body}
+                >
+                  <label class="message-select">
+                    <input type="checkbox" aria-label={`Select message from ${message.sender}`} data-message-select />
+                    <span class="checkmark" aria-hidden="true"></span>
+                  </label>
+                  <button
+                    class:list={['star-button', { 'is-starred': message.starred }]}
+                    type="button"
+                    aria-label={message.starred ? 'Remove star' : 'Add star'}
+                    aria-pressed={message.starred ? 'true' : 'false'}
+                    data-star-message
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" /></svg>
+                  </button>
+                  <span class:list={['message-avatar', `avatar--${message.id}`]} aria-hidden="true">{message.initials}</span>
+                  <button class="message-open" type="button" data-open-message>
+                    <span class="message-sender">{message.sender}</span>
+                    <span class="message-copy">
+                      <strong>{message.subject}</strong>
+                      <span class="message-preview"> — {message.preview}</span>
+                    </span>
+                  </button>
+                  <span class="message-date">{message.date}</span>
+                </article>
+              ))}
+            </div>
+
+            <div class="mail-empty" data-mail-empty hidden>
+              <span aria-hidden="true">✉</span>
+              <strong>No sample messages here</strong>
+              <p>Try another folder or search term.</p>
+            </div>
+
+            <section class="mail-detail" aria-labelledby="detail-subject" tabindex="-1" data-message-detail hidden>
+              <div class="detail-toolbar">
+                <button class="icon-button" type="button" aria-label="Back to inbox" data-back-to-list>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+                </button>
+                <span>Sample message</span>
+              </div>
+              <h2 id="detail-subject" data-detail-subject></h2>
+              <div class="detail-sender">
+                <span class="message-avatar detail-avatar" data-detail-avatar aria-hidden="true"></span>
+                <div>
+                  <strong data-detail-sender></strong>
+                  <span data-detail-email></span>
+                </div>
+                <time data-detail-date></time>
+              </div>
+              <p class="detail-recipient">to me <span aria-hidden="true">⌄</span></p>
+              <div class="detail-body" data-detail-body></div>
+              <button class="reply-button" type="button" data-reply>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8 5 12l5 4v-3c5 0 7 1 9 4-1-5-3-8-9-8V8Z" /></svg>
+                Reply
+              </button>
+            </section>
+          </section>
+          <p class="mail-footer-note">Sample content is fictional and stored only in this page.</p>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="compose-dialog" aria-labelledby="compose-title" data-compose-dialog>
+      <form class="compose-form" data-compose-form>
+        <div class="compose-header">
+          <h2 id="compose-title">New message <span>Demo</span></h2>
+          <button class="icon-button" type="button" aria-label="Close compose window" data-close-compose>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <label class="compose-field">
+          <span>To</span>
+          <input type="email" placeholder="name@example.com" data-compose-to />
+        </label>
+        <label class="compose-field">
+          <span>Subject</span>
+          <input type="text" placeholder="Subject" data-compose-subject />
+        </label>
+        <label class="compose-message">
+          <span class="sr-only">Message</span>
+          <textarea rows="8" placeholder="Write a sample message..." data-compose-body></textarea>
+        </label>
+        <div class="compose-actions">
+          <button class="send-demo-button" type="submit">Send demo message</button>
+          <span>Nothing will be sent.</span>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="mail-toast" role="status" aria-live="polite" data-mail-toast></div>
+
+    <script>
+      const app = document.querySelector<HTMLElement>('[data-mail-app]');
+      const sidebarToggle = document.querySelector<HTMLButtonElement>('[data-sidebar-toggle]');
+      const searchInput = document.querySelector<HTMLInputElement>('[data-mail-search]');
+      const clearSearch = document.querySelector<HTMLButtonElement>('[data-clear-search]');
+      const rows = [...document.querySelectorAll<HTMLElement>('[data-message-row]')];
+      const folderButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-folder-filter]')];
+      const categoryButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-category-filter]')];
+      const tabs = document.querySelector<HTMLElement>('[data-mail-tabs]');
+      const detail = document.querySelector<HTMLElement>('[data-message-detail]');
+      const list = document.querySelector<HTMLElement>('[data-mail-list]');
+      const empty = document.querySelector<HTMLElement>('[data-mail-empty]');
+      const composeDialog = document.querySelector<HTMLDialogElement>('[data-compose-dialog]');
+      const composeForm = document.querySelector<HTMLFormElement>('[data-compose-form]');
+      const toast = document.querySelector<HTMLElement>('[data-mail-toast]');
+      const folderTitles: Record<string, string> = {
+        inbox: 'Inbox',
+        starred: 'Starred',
+        snoozed: 'Snoozed',
+        sent: 'Sent',
+        drafts: 'Drafts',
+      };
+      let activeFolder = 'inbox';
+      let activeCategory = 'primary';
+      let toastTimer: number | undefined;
+
+      const visibleRows = () => rows.filter((row) => !row.hidden);
+
+      const updateSelection = () => {
+        const selected = visibleRows().filter((row) => {
+          return row.querySelector<HTMLInputElement>('[data-message-select]')?.checked;
+        }).length;
+        const selectionStatus = document.querySelector<HTMLElement>('[data-selection-status]');
+        if (selectionStatus) {
+          selectionStatus.textContent = selected ? `${selected} selected` : '';
+        }
+      };
+
+      const updateView = () => {
+        const query = searchInput?.value.trim().toLowerCase() ?? '';
+        const filtered = rows.filter((row) => {
+          const matchesFolder = activeFolder === 'starred'
+            ? row.dataset.starred === 'true'
+            : row.dataset.folder === activeFolder;
+          const matchesCategory = activeFolder !== 'inbox' ||
+            row.dataset.category === activeCategory;
+          const matchesQuery = !query || row.textContent?.toLowerCase().includes(query);
+          return matchesFolder && matchesCategory && matchesQuery;
+        });
+
+        rows.forEach((row) => {
+          row.hidden = !filtered.includes(row);
+        });
+        if (empty) empty.hidden = filtered.length > 0;
+        if (list) list.hidden = filtered.length === 0;
+        if (tabs) tabs.hidden = activeFolder !== 'inbox';
+
+        const title = document.querySelector<HTMLElement>('[data-folder-title]');
+        const resultCount = document.querySelector<HTMLElement>('[data-result-count]');
+        if (title) title.textContent = folderTitles[activeFolder] ?? 'Inbox';
+        if (resultCount) {
+          resultCount.textContent = filtered.length
+            ? `${filtered.length} conversation${filtered.length === 1 ? '' : 's'}`
+            : '0 conversations';
+        }
+        const selectAll = document.querySelector<HTMLInputElement>('[data-select-all]');
+        if (selectAll) {
+          selectAll.checked = filtered.length > 0 && filtered.every((row) => {
+            return row.querySelector<HTMLInputElement>('[data-message-select]')?.checked;
+          });
+        }
+        updateSelection();
+      };
+
+      const showToast = (message: string) => {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3200);
+      };
+
+      folderButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeFolder = button.dataset.folderFilter ?? 'inbox';
+          folderButtons.forEach((folderButton) => {
+            folderButton.classList.toggle('is-active', folderButton.dataset.folderFilter === activeFolder);
+          });
+          updateView();
+          app?.classList.remove('sidebar-open');
+          sidebarToggle?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      categoryButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeCategory = button.dataset.categoryFilter ?? 'primary';
+          categoryButtons.forEach((categoryButton) => {
+            const isActive = categoryButton.dataset.categoryFilter === activeCategory;
+            categoryButton.classList.toggle('is-active', isActive);
+            categoryButton.setAttribute('aria-selected', String(isActive));
+          });
+          updateView();
+        });
+      });
+
+      searchInput?.addEventListener('input', () => {
+        if (clearSearch) clearSearch.hidden = !searchInput.value;
+        updateView();
+      });
+
+      clearSearch?.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        clearSearch.hidden = true;
+        updateView();
+      });
+
+      document.querySelector('[data-search-form]')?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        updateView();
+      });
+
+      document.querySelector('[data-reset-view]')?.addEventListener('click', () => {
+        activeFolder = 'inbox';
+        activeCategory = 'primary';
+        if (searchInput) searchInput.value = '';
+        if (clearSearch) clearSearch.hidden = true;
+        folderButtons.forEach((button) => {
+          button.classList.toggle('is-active', button.dataset.folderFilter === 'inbox');
+        });
+        categoryButtons.forEach((button) => {
+          const isActive = button.dataset.categoryFilter === 'primary';
+          button.classList.toggle('is-active', isActive);
+          button.setAttribute('aria-selected', String(isActive));
+        });
+        rows.forEach((row) => {
+          row.querySelector<HTMLInputElement>('[data-message-select]')!.checked = false;
+        });
+        updateView();
+      });
+
+      document.querySelector<HTMLInputElement>('[data-select-all]')?.addEventListener('change', (event) => {
+        const checked = (event.currentTarget as HTMLInputElement).checked;
+        visibleRows().forEach((row) => {
+          row.querySelector<HTMLInputElement>('[data-message-select]')!.checked = checked;
+        });
+        updateSelection();
+      });
+
+      rows.forEach((row) => {
+        row.querySelector<HTMLInputElement>('[data-message-select]')?.addEventListener('change', updateSelection);
+
+        row.querySelector<HTMLButtonElement>('[data-star-message]')?.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const starButton = event.currentTarget as HTMLButtonElement;
+          const isStarred = row.dataset.starred === 'true';
+          row.dataset.starred = String(!isStarred);
+          starButton.classList.toggle('is-starred', !isStarred);
+          starButton.setAttribute('aria-pressed', String(!isStarred));
+          starButton.setAttribute('aria-label', isStarred ? 'Add star' : 'Remove star');
+          const starredCount = rows.filter((messageRow) => messageRow.dataset.starred === 'true').length;
+          const starredCountLabel = document.querySelector<HTMLElement>('[data-starred-count]');
+          if (starredCountLabel) starredCountLabel.textContent = String(starredCount);
+          updateView();
+        });
+
+        row.querySelector<HTMLButtonElement>('[data-open-message]')?.addEventListener('click', () => {
+          const subject = document.querySelector<HTMLElement>('[data-detail-subject]');
+          const sender = document.querySelector<HTMLElement>('[data-detail-sender]');
+          const email = document.querySelector<HTMLElement>('[data-detail-email]');
+          const date = document.querySelector<HTMLElement>('[data-detail-date]');
+          const body = document.querySelector<HTMLElement>('[data-detail-body]');
+          const avatar = document.querySelector<HTMLElement>('[data-detail-avatar]');
+          if (subject) subject.textContent = row.dataset.subject ?? '';
+          if (sender) sender.textContent = row.dataset.sender ?? '';
+          if (email) email.textContent = row.dataset.email ? `<${row.dataset.email}>` : '';
+          if (date) date.textContent = row.dataset.date ?? '';
+          if (body) body.textContent = row.dataset.body ?? '';
+          if (avatar) avatar.textContent = row.querySelector('.message-avatar')?.textContent ?? '';
+          row.dataset.unread = 'false';
+          row.classList.remove('is-unread');
+          if (list) list.hidden = true;
+          if (detail) {
+            detail.hidden = false;
+            detail.focus();
+          }
+          updateView();
+        });
+      });
+
+      document.querySelector('[data-back-to-list]')?.addEventListener('click', () => {
+        if (detail) detail.hidden = true;
+        updateView();
+        if (list) list.hidden = false;
+      });
+
+      const openCompose = (to = '', subject = '') => {
+        const toInput = document.querySelector<HTMLInputElement>('[data-compose-to]');
+        const subjectInput = document.querySelector<HTMLInputElement>('[data-compose-subject]');
+        const bodyInput = document.querySelector<HTMLTextAreaElement>('[data-compose-body]');
+        if (toInput) toInput.value = to;
+        if (subjectInput) subjectInput.value = subject;
+        if (bodyInput) bodyInput.value = '';
+        composeDialog?.showModal();
+        toInput?.focus();
+      };
+
+      document.querySelectorAll('[data-compose]').forEach((button) => {
+        button.addEventListener('click', () => openCompose());
+      });
+
+      document.querySelector('[data-close-compose]')?.addEventListener('click', () => {
+        composeDialog?.close();
+      });
+
+      document.querySelector('[data-reply]')?.addEventListener('click', () => {
+        const email = document.querySelector<HTMLElement>('[data-detail-email]')?.textContent ?? '';
+        const subject = document.querySelector<HTMLElement>('[data-detail-subject]')?.textContent ?? '';
+        openCompose(email.replace(/[<>]/g, ''), subject.startsWith('Re:') ? subject : `Re: ${subject}`);
+      });
+
+      composeForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        composeDialog?.close();
+        composeForm.reset();
+        showToast('Demo only — the message was not sent.');
+      });
+
+      sidebarToggle?.addEventListener('click', () => {
+        const isOpen = app?.classList.toggle('sidebar-open') ?? false;
+        sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.querySelector('[data-demo-theme-toggle]')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        try {
+          localStorage.setItem('taal-theme', isDark ? 'dark' : 'light');
+        } catch (error) {
+          console.warn('Theme preference could not be saved in this browser.', error);
+        }
+      });
+
+      updateView();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(body.mail-demo-page) {
+    --mail-bg: #f6f8fc;
+    --mail-surface: #fff;
+    --mail-text: #202124;
+    --mail-muted: #5f6368;
+    --mail-line: #e7e9ed;
+    --mail-hover: #f2f6fc;
+    --mail-blue: #0b57d0;
+    --mail-blue-soft: #d3e3fd;
+    min-height: 100vh;
+    background: var(--mail-bg);
+    color: var(--mail-text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+
+  :global(:root.dark body.mail-demo-page) {
+    --mail-bg: #141a22;
+    --mail-surface: #1d2732;
+    --mail-text: #e5e9ef;
+    --mail-muted: #a7b0bb;
+    --mail-line: #34404c;
+    --mail-hover: #273545;
+    --mail-blue: #a8c7fa;
+    --mail-blue-soft: #344a66;
+  }
+
+  .mail-app {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .mail-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1.1rem 0.75rem 1rem 1.1rem;
+    background: var(--mail-bg);
+  }
+
+  .mail-brand,
+  .mail-brand__link,
+  .mail-topbar,
+  .mail-topbar__actions,
+  .mail-folder,
+  .mail-labels__heading,
+  .mail-toolbar,
+  .mail-tabs,
+  .mail-tab,
+  .message-row,
+  .detail-toolbar,
+  .detail-sender,
+  .compose-header,
+  .compose-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .mail-brand {
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 0.4rem 0 0.2rem;
+  }
+
+  .mail-brand__link {
+    gap: 0.7rem;
+    color: var(--mail-text);
+    text-decoration: none;
+  }
+
+  .mail-brand__icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    color: #b45d4a;
+  }
+
+  .mail-brand__icon svg {
+    width: 1.8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .mail-brand__text {
+    display: grid;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .mail-brand__text small {
+    margin-top: 0.22rem;
+    color: var(--mail-muted);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .demo-chip {
+    border: 1px solid color-mix(in srgb, var(--mail-blue) 30%, transparent);
+    border-radius: 999px;
+    padding: 0.18rem 0.42rem;
+    color: var(--mail-blue);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+  }
+
+  .compose-button {
+    display: flex;
+    width: fit-content;
+    min-height: 3.2rem;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.7rem 0 1.35rem 0.15rem;
+    padding: 0.65rem 1.35rem;
+    border: 0;
+    border-radius: 1rem;
+    background: #c2e7ff;
+    color: #001d35;
+    box-shadow: 0 1px 3px rgba(20, 42, 68, 0.16);
+    cursor: pointer;
+    font-weight: 600;
+    transition: box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .compose-button:hover {
+    box-shadow: 0 3px 8px rgba(20, 42, 68, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .compose-button svg,
+  .mail-folder svg,
+  .icon-button svg,
+  .mail-search > svg,
+  .reply-button svg,
+  .demo-notice svg,
+  .star-button svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .mail-folder {
+    width: 100%;
+    min-height: 2.65rem;
+    gap: 0.85rem;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 0 999px 999px 0;
+    background: transparent;
+    color: var(--mail-text);
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  .mail-folder:hover,
+  .mail-folder.is-active {
+    background: var(--mail-blue-soft);
+  }
+
+  .mail-folder.is-active {
+    font-weight: 700;
+  }
+
+  .mail-folder svg {
+    width: 1.15rem;
+    color: var(--mail-muted);
+  }
+
+  .folder-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .mail-labels {
+    margin-top: 1.8rem;
+  }
+
+  .mail-labels__heading {
+    justify-content: space-between;
+    padding: 0 0.75rem 0.5rem;
+    color: var(--mail-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .label-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-left: 0.2rem;
+    border: 2px solid #7d5260;
+    border-radius: 50%;
+  }
+
+  .mail-folder--label {
+    gap: 0.95rem;
+  }
+
+  .mail-sidebar__bottom {
+    margin-top: auto;
+    padding: 1rem 0.8rem 0.4rem;
+    color: var(--mail-muted);
+    font-size: 0.72rem;
+  }
+
+  .demo-status {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--mail-text);
+    font-weight: 600;
+  }
+
+  .demo-status span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #41a675;
+  }
+
+  .mail-sidebar__bottom p {
+    margin: 0.5rem 0;
+    line-height: 1.5;
+  }
+
+  .mail-sidebar__bottom a {
+    color: var(--mail-blue);
+    text-decoration: none;
+  }
+
+  .mail-sidebar__bottom a:hover {
+    text-decoration: underline;
+  }
+
+  .mail-main {
+    min-width: 0;
+    background: var(--mail-bg);
+  }
+
+  .mail-topbar {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    min-height: 82px;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.8rem clamp(1.25rem, 3vw, 3.25rem);
+    background: var(--mail-bg);
+  }
+
+  .mail-search {
+    display: flex;
+    width: min(100%, 43rem);
+    min-height: 3.15rem;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--mail-hover);
+    color: var(--mail-muted);
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .mail-search:focus-within {
+    background: var(--mail-surface);
+    box-shadow: 0 1px 5px rgba(30, 50, 70, 0.16);
+  }
+
+  .mail-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--mail-text);
+    font-size: 0.92rem;
+  }
+
+  .mail-search input::placeholder {
+    color: var(--mail-muted);
+    opacity: 1;
+  }
+
+  .mail-search > svg {
+    width: 1.3rem;
+  }
+
+  .icon-button {
+    display: inline-grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mail-muted);
+    cursor: pointer;
+  }
+
+  .icon-button:hover {
+    background: color-mix(in srgb, var(--mail-text) 8%, transparent);
+    color: var(--mail-text);
+  }
+
+  .icon-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .search-clear {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mail-muted);
+    cursor: pointer;
+  }
+
+  .search-clear:hover {
+    background: var(--mail-line);
+  }
+
+  .search-clear svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .mail-topbar__actions {
+    gap: 0.65rem;
+  }
+
+  .mail-user-avatar {
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    place-items: center;
+    border-radius: 50%;
+    background: #526f8a;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .quick-compose {
+    display: none;
+  }
+
+  .mail-content {
+    width: min(100%, 1500px);
+    margin-inline: auto;
+    padding: 0 clamp(1rem, 2.7vw, 2.8rem) 2.5rem;
+  }
+
+  .demo-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.8rem 1.05rem;
+    border: 1px solid color-mix(in srgb, var(--mail-blue) 18%, transparent);
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--mail-blue-soft) 48%, var(--mail-surface));
+    color: var(--mail-text);
+    font-size: 0.78rem;
+  }
+
+  .demo-notice svg {
+    width: 1rem;
+    color: var(--mail-blue);
+  }
+
+  .demo-notice p {
+    margin: 0;
+  }
+
+  .mail-panel {
+    min-height: 33rem;
+    overflow: hidden;
+    border-radius: 1.15rem;
+    background: var(--mail-surface);
+    box-shadow: 0 1px 2px rgba(30, 45, 62, 0.12);
+  }
+
+  .mail-panel__heading {
+    display: flex;
+    min-height: 6rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem 0.7rem;
+  }
+
+  .mail-eyebrow {
+    margin: 0 0 0.2rem;
+    color: var(--mail-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mail-panel__heading h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 1.8rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  .mail-panel__hint {
+    color: var(--mail-muted);
+    font-size: 0.75rem;
+  }
+
+  .mail-toolbar {
+    min-height: 3.3rem;
+    gap: 0.6rem;
+    padding: 0 1.15rem;
+    border-bottom: 1px solid var(--mail-line);
+    color: var(--mail-muted);
+  }
+
+  .select-all,
+  .message-select {
+    position: relative;
+    display: inline-grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .select-all input,
+  .message-select input {
+    position: absolute;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .checkmark {
+    display: grid;
+    width: 1rem;
+    height: 1rem;
+    place-items: center;
+    border: 1.7px solid var(--mail-muted);
+    border-radius: 2px;
+    color: white;
+  }
+
+  .select-all input:checked + .checkmark,
+  .message-select input:checked + .checkmark {
+    border-color: var(--mail-blue);
+    background: var(--mail-blue);
+  }
+
+  .select-all input:checked + .checkmark::after,
+  .message-select input:checked + .checkmark::after {
+    width: 0.45rem;
+    height: 0.25rem;
+    transform: rotate(-45deg) translateY(-1px);
+    border-bottom: 2px solid currentColor;
+    border-left: 2px solid currentColor;
+    content: "";
+  }
+
+  .select-all:focus-within .checkmark,
+  .message-select:focus-within .checkmark {
+    outline: 2px solid var(--mail-blue);
+    outline-offset: 3px;
+  }
+
+  .selection-status {
+    font-size: 0.72rem;
+  }
+
+  .mail-result-count {
+    margin-left: auto;
+    font-size: 0.72rem;
+  }
+
+  .mail-tabs {
+    min-height: 3.55rem;
+    gap: 0;
+    padding: 0 1.2rem;
+    border-bottom: 1px solid var(--mail-line);
+  }
+
+  .mail-tab {
+    position: relative;
+    min-width: 10.5rem;
+    height: 3.55rem;
+    gap: 0.7rem;
+    padding: 0 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--mail-muted);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .mail-tab:hover {
+    background: var(--mail-hover);
+  }
+
+  .mail-tab.is-active {
+    color: var(--mail-blue);
+  }
+
+  .mail-tab.is-active::after {
+    position: absolute;
+    right: 0.7rem;
+    bottom: -1px;
+    left: 0.7rem;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--mail-blue);
+    content: "";
+  }
+
+  .tab-icon {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #5f6368;
+  }
+
+  .tab-icon--updates {
+    background: #1a73e8;
+  }
+
+  .tab-icon--forums {
+    background: #188038;
+  }
+
+  .message-row {
+    position: relative;
+    display: grid;
+    min-height: 3.7rem;
+    grid-template-columns: 2rem 2rem 2.25rem minmax(0, 1fr) 5.5rem;
+    gap: 0.35rem;
+    padding: 0 1.2rem;
+    border-bottom: 1px solid var(--mail-line);
+    background: var(--mail-surface);
+    color: var(--mail-muted);
+    transition: box-shadow 120ms ease, background-color 120ms ease;
+  }
+
+  .message-row:hover {
+    z-index: 1;
+    background: var(--mail-hover);
+    box-shadow: 0 1px 3px rgba(35, 48, 62, 0.2);
+  }
+
+  .message-row.is-unread {
+    color: var(--mail-text);
+  }
+
+  .message-row.is-unread .message-sender,
+  .message-row.is-unread .message-copy strong {
+    font-weight: 700;
+  }
+
+  .message-row[hidden],
+  .mail-list[hidden],
+  .mail-tabs[hidden],
+  .mail-empty[hidden],
+  .mail-detail[hidden],
+  .search-clear[hidden] {
+    display: none;
+  }
+
+  .message-select {
+    justify-self: center;
+  }
+
+  .star-button {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mail-muted);
+    cursor: pointer;
+  }
+
+  .star-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: transparent;
+    stroke-width: 1.5;
+  }
+
+  .star-button:hover {
+    background: color-mix(in srgb, var(--mail-text) 8%, transparent);
+  }
+
+  .star-button.is-starred {
+    color: #d5a500;
+  }
+
+  .star-button.is-starred svg {
+    fill: currentColor;
+  }
+
+  .message-avatar {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    align-self: center;
+    place-items: center;
+    border-radius: 50%;
+    background: #667b94;
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .avatar--mara {
+    background: #9c6257;
+  }
+
+  .avatar--adrian {
+    background: #587d76;
+  }
+
+  .avatar--leah {
+    background: #8d6a9c;
+  }
+
+  .avatar--guide-update {
+    background: #526f8a;
+  }
+
+  .avatar--community {
+    background: #a17b48;
+  }
+
+  .avatar--sent {
+    background: #526f8a;
+  }
+
+  .avatar--draft {
+    background: #75808a;
+  }
+
+  .message-open {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(8.5rem, 0.33fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.78rem;
+    text-align: left;
+  }
+
+  .message-sender,
+  .message-copy,
+  .message-preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .message-sender {
+    color: var(--mail-text);
+  }
+
+  .message-copy {
+    min-width: 0;
+  }
+
+  .message-copy strong {
+    color: var(--mail-text);
+    font-weight: 500;
+  }
+
+  .message-preview {
+    color: var(--mail-muted);
+  }
+
+  .message-date {
+    align-self: center;
+    justify-self: end;
+    color: var(--mail-text);
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .is-unread .message-date {
+    font-weight: 700;
+  }
+
+  .mail-empty {
+    display: grid;
+    min-height: 18rem;
+    align-content: center;
+    justify-items: center;
+    padding: 2rem;
+    color: var(--mail-muted);
+    text-align: center;
+  }
+
+  .mail-empty > span {
+    margin-bottom: 0.6rem;
+    color: var(--mail-blue);
+    font-size: 2rem;
+  }
+
+  .mail-empty strong {
+    color: var(--mail-text);
+  }
+
+  .mail-empty p {
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+  }
+
+  .mail-detail {
+    min-height: 25rem;
+    padding: 0 1.5rem 2rem;
+  }
+
+  .detail-toolbar {
+    min-height: 3.7rem;
+    gap: 1rem;
+    color: var(--mail-muted);
+    font-size: 0.75rem;
+  }
+
+  .mail-detail h2 {
+    margin: 1.1rem 0 1.5rem 3.2rem;
+    color: var(--mail-text);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .detail-sender {
+    gap: 0.75rem;
+  }
+
+  .detail-sender > div {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .detail-sender strong {
+    color: var(--mail-text);
+    font-size: 0.8rem;
+  }
+
+  .detail-sender span:not(.message-avatar),
+  .detail-sender time {
+    color: var(--mail-muted);
+    font-size: 0.7rem;
+  }
+
+  .detail-sender time {
+    margin-left: auto;
+  }
+
+  .detail-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .detail-recipient {
+    margin: 0.35rem 0 1.4rem 3.25rem;
+    color: var(--mail-muted);
+    font-size: 0.7rem;
+  }
+
+  .detail-body {
+    margin-left: 3.25rem;
+    color: var(--mail-text);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+
+  .reply-button {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.7rem 0 0 3.25rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--mail-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--mail-text);
+    cursor: pointer;
+    font-size: 0.78rem;
+  }
+
+  .reply-button:hover {
+    background: var(--mail-hover);
+  }
+
+  .reply-button svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+  }
+
+  .mail-footer-note {
+    margin: 0.8rem 0;
+    color: var(--mail-muted);
+    font-size: 0.68rem;
+    text-align: center;
+  }
+
+  .compose-dialog {
+    width: min(100% - 2rem, 36rem);
+    max-width: none;
+    max-height: min(90vh, 48rem);
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 0.9rem 0.9rem 0 0;
+    background: var(--mail-surface);
+    color: var(--mail-text);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .compose-dialog[open] {
+    position: fixed;
+    right: max(1.5rem, calc((100vw - 1200px) / 2));
+    bottom: 0;
+    left: auto;
+    margin: 0;
+  }
+
+  .compose-dialog::backdrop {
+    background: rgba(18, 30, 42, 0.22);
+  }
+
+  .compose-form {
+    display: grid;
+  }
+
+  .compose-header {
+    min-height: 3.2rem;
+    justify-content: space-between;
+    padding: 0.3rem 0.75rem 0.3rem 1.1rem;
+    background: var(--mail-hover);
+  }
+
+  .compose-header h2 {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .compose-header h2 span {
+    margin-left: 0.35rem;
+    color: var(--mail-muted);
+    font-size: 0.65rem;
+    font-weight: 500;
+  }
+
+  .compose-field {
+    display: flex;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 1rem;
+    border-bottom: 1px solid var(--mail-line);
+    color: var(--mail-muted);
+    font-size: 0.75rem;
+  }
+
+  .compose-field span {
+    width: 3rem;
+  }
+
+  .compose-field input,
+  .compose-message textarea {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--mail-text);
+    font: inherit;
+  }
+
+  .compose-message {
+    padding: 1rem;
+  }
+
+  .compose-message textarea {
+    resize: vertical;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .compose-actions {
+    min-height: 4.5rem;
+    gap: 0.8rem;
+    padding: 0.7rem 1rem 1rem;
+  }
+
+  .send-demo-button {
+    min-height: 2.4rem;
+    padding: 0.45rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #0b57d0;
+    color: white;
+    cursor: pointer;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .send-demo-button:hover {
+    background: #0842a0;
+  }
+
+  .compose-actions > span {
+    color: var(--mail-muted);
+    font-size: 0.68rem;
+  }
+
+  .mail-toast {
+    position: fixed;
+    z-index: 10;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    max-width: min(24rem, calc(100vw - 3rem));
+    padding: 0.8rem 1rem;
+    transform: translateY(1rem);
+    border-radius: 0.5rem;
+    background: #28343e;
+    color: white;
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .mail-toast.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @media (max-width: 1050px) {
+    .mail-app {
+      grid-template-columns: 218px minmax(0, 1fr);
+    }
+
+    .mail-sidebar {
+      padding-left: 0.75rem;
+    }
+
+    .mail-panel__hint {
+      display: none;
+    }
+
+    .message-open {
+      grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr);
+      gap: 0.6rem;
+    }
+
+    .message-row {
+      grid-template-columns: 1.7rem 1.7rem 2rem minmax(0, 1fr) 4.5rem;
+      gap: 0.25rem;
+      padding-inline: 0.8rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .mail-app {
+      display: block;
+    }
+
+    .mail-sidebar {
+      position: fixed;
+      z-index: 8;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(17rem, 85vw);
+      min-height: 100dvh;
+      transform: translateX(-105%);
+      box-shadow: 12px 0 35px rgba(22, 38, 53, 0.12);
+      transition: transform 180ms ease;
+    }
+
+    .mail-app.sidebar-open .mail-sidebar {
+      transform: translateX(0);
+    }
+
+    .mail-topbar {
+      min-height: 68px;
+      gap: 0.6rem;
+      padding: 0.55rem 0.8rem;
+    }
+
+    .sidebar-toggle {
+      display: inline-grid;
+    }
+
+    .mail-search {
+      min-height: 2.8rem;
+      gap: 0.5rem;
+      padding-inline: 0.7rem;
+    }
+
+    .mail-search input {
+      font-size: 0.8rem;
+    }
+
+    .mail-topbar__actions {
+      gap: 0.2rem;
+    }
+
+    .quick-compose {
+      display: inline-grid;
+      color: var(--mail-blue);
+    }
+
+    .demo-chip--top {
+      display: none;
+    }
+
+    .mail-content {
+      padding-inline: 0.65rem;
+    }
+
+    .demo-notice {
+      align-items: flex-start;
+      font-size: 0.7rem;
+    }
+
+    .mail-panel {
+      border-radius: 0.8rem;
+    }
+
+    .mail-panel__heading {
+      min-height: 5.3rem;
+      padding-inline: 1rem;
+    }
+
+    .mail-tabs {
+      padding-inline: 0.4rem;
+    }
+
+    .mail-tab {
+      min-width: 0;
+      flex: 1;
+      justify-content: center;
+      gap: 0.45rem;
+      padding-inline: 0.5rem;
+      font-size: 0.7rem;
+    }
+
+    .message-row {
+      min-height: 4.25rem;
+      grid-template-columns: 1.35rem 1.3rem 1.8rem minmax(0, 1fr);
+      gap: 0.2rem;
+      padding-inline: 0.5rem;
+    }
+
+    .message-avatar {
+      width: 1.65rem;
+      height: 1.65rem;
+      font-size: 0.55rem;
+    }
+
+    .message-open {
+      display: block;
+      padding-right: 0.3rem;
+      font-size: 0.72rem;
+    }
+
+    .message-sender {
+      display: block;
+      margin-bottom: 0.12rem;
+    }
+
+    .message-copy {
+      display: block;
+    }
+
+    .message-date {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.6rem;
+      font-size: 0.62rem;
+    }
+
+    .message-open {
+      padding-top: 1rem;
+    }
+
+    .message-copy {
+      padding-right: 0.3rem;
+    }
+
+    .mail-detail {
+      padding-inline: 1rem;
+    }
+
+    .mail-detail h2,
+    .detail-recipient,
+    .detail-body,
+    .reply-button {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .mail-user-avatar {
+      width: 1.9rem;
+      height: 1.9rem;
+      font-size: 0.62rem;
+    }
+
+    .mail-topbar__actions .icon-button {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .mail-panel__heading h1 {
+      font-size: 1.4rem;
+    }
+
+    .message-row {
+      grid-template-columns: 1.2rem 1.2rem 1.55rem minmax(0, 1fr);
+      padding-inline: 0.35rem;
+    }
+
+    .message-select {
+      transform: scale(0.9);
+    }
+  }
+</style>

@@ -58,11 +58,7 @@
           result?.message || 'Email delivery is unavailable. Your inquiry was not sent.',
         );
       }
-      form.reset();
-      if (status) {
-        status.textContent = result.message || 'Your inquiry was sent.';
-        status.classList.add('is-success');
-      }
+      window.location.assign('/thanks');
     } catch (error) {
       if (status) {
         status.textContent = error instanceof Error

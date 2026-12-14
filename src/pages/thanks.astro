@@ -5,18 +5,340 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Inquiry Accepted"
+  title="Thank You"
   description="Confirmation page for a tourism inquiry to Taal Heritage Town."
 >
-  <section class="status-page">
-    <div class="status-page__inner reveal">
-      <p class="eyebrow">Salamat</p>
-      <h1>Thank you for reaching out.</h1>
-      <p>
-        If you arrived here after submitting the form, the email service accepted your inquiry.
-        This page by itself does not confirm a submission.
-      </p>
-      <a class="button button--primary" href="/">Return to the guide <span aria-hidden="true">↗</span></a>
+  <section class="thanks-page" aria-labelledby="thanks-title">
+    <div class="thanks-page__inner">
+      <article class="thanks-card reveal">
+        <div class="thanks-card__top">
+          <span class="thanks-check" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="m8 16.5 5.2 5.1L24 10.8" /></svg>
+          </span>
+          <span class="thanks-status"><span aria-hidden="true"></span> Tourism inquiry</span>
+        </div>
+
+        <p class="eyebrow">Salamat · Thank you</p>
+        <h1 id="thanks-title">Thank you for reaching out.</h1>
+        <p class="thanks-card__lead">
+          Your question helps us make this guide more useful for everyone exploring Taal.
+        </p>
+
+        <div class="thanks-note">
+          <span class="thanks-note__icon" aria-hidden="true">i</span>
+          <p>
+            If you reached this page after submitting the form, the email service accepted your
+            inquiry for processing. This does not guarantee final inbox delivery, and opening this
+            page directly does not confirm a submission.
+          </p>
+        </div>
+
+        <div class="thanks-actions">
+          <a class="button button--primary" href="/">
+            Return to the guide <span aria-hidden="true">↗</span>
+          </a>
+          <a class="thanks-secondary-link" href="/visit#inquiry">Send another inquiry</a>
+        </div>
+      </article>
+
+      <aside class="thanks-explore" aria-labelledby="thanks-explore-title">
+        <div class="thanks-explore__seal" aria-hidden="true">T</div>
+        <p class="thanks-explore__eyebrow">While you’re here</p>
+        <h2 id="thanks-explore-title">There’s more to discover in Taal.</h2>
+        <p>
+          Explore the town’s heritage, living traditions, and practical notes for a thoughtful visit.
+        </p>
+        <nav class="thanks-explore__links" aria-label="Explore more of Taal">
+          <a href="/landmarks">Heritage & landmarks <span aria-hidden="true">↗</span></a>
+          <a href="/festivals">Festivals & calendar <span aria-hidden="true">↗</span></a>
+          <a href="/visit">Plan a visit <span aria-hidden="true">↗</span></a>
+        </nav>
+        <span class="thanks-explore__index" aria-hidden="true">TAAL · BATANGAS</span>
+      </aside>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .thanks-page {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(185, 154, 91, 0.12), transparent 30rem),
+      var(--soft);
+  }
+
+  .thanks-page__inner {
+    display: grid;
+    width: min(100%, 1100px);
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+    margin-inline: auto;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+
+  .thanks-card {
+    padding: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .thanks-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .thanks-check {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    border: 1px solid rgba(40, 112, 68, 0.22);
+    border-radius: 50%;
+    background: rgba(40, 112, 68, 0.08);
+    color: #287044;
+  }
+
+  .thanks-check svg {
+    width: 1.8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .thanks-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .thanks-status span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .thanks-card .eyebrow {
+    margin-bottom: 0.8rem;
+  }
+
+  .thanks-card h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  .thanks-card__lead {
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .thanks-note {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.8rem;
+    margin-top: 2rem;
+    padding: 1rem 1.1rem;
+    border-left: 2px solid var(--gold);
+    background: var(--soft);
+  }
+
+  .thanks-note__icon {
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
+    color: var(--blue);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  .thanks-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  .thanks-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .thanks-actions .button {
+    gap: 0.8rem;
+  }
+
+  .thanks-secondary-link {
+    color: var(--blue-deep);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+
+  .thanks-explore {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: clamp(2rem, 4vw, 3.3rem);
+    background: var(--night);
+    color: #f5f0e6;
+  }
+
+  .thanks-explore::before,
+  .thanks-explore::after {
+    position: absolute;
+    right: -5rem;
+    bottom: 1rem;
+    width: 17rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(185, 154, 91, 0.27);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .thanks-explore::after {
+    right: -2rem;
+    bottom: 4rem;
+    width: 11rem;
+    border-color: rgba(245, 240, 230, 0.14);
+  }
+
+  .thanks-explore__seal {
+    display: grid;
+    width: 3.2rem;
+    height: 3.2rem;
+    place-items: center;
+    margin-bottom: auto;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: #e3c987;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+  }
+
+  .thanks-explore__eyebrow {
+    margin: 3.5rem 0 0.7rem;
+    color: #e3c987;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .thanks-explore h2 {
+    max-width: 12ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .thanks-explore > p:not(.thanks-explore__eyebrow) {
+    max-width: 19rem;
+    margin: 1rem 0 1.6rem;
+    color: rgba(245, 240, 230, 0.72);
+    font-size: 0.83rem;
+  }
+
+  .thanks-explore__links {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 100%;
+  }
+
+  .thanks-explore__links a {
+    display: flex;
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgba(245, 240, 230, 0.2);
+    color: #f5f0e6;
+    font-size: 0.77rem;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .thanks-explore__links a:hover {
+    color: #e3c987;
+  }
+
+  .thanks-explore__index {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.8rem;
+    color: rgba(245, 240, 230, 0.5);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  @media (max-width: 760px) {
+    .thanks-page {
+      padding: 2.5rem 1rem;
+    }
+
+    .thanks-page__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .thanks-card {
+      padding: 2rem 1.4rem 2.3rem;
+    }
+
+    .thanks-card__top {
+      margin-bottom: 2.3rem;
+    }
+
+    .thanks-status {
+      font-size: 0.58rem;
+    }
+
+    .thanks-card h1 {
+      font-size: clamp(2.6rem, 12vw, 3.7rem);
+    }
+
+    .thanks-explore {
+      min-height: 23rem;
+      padding: 2rem 1.4rem;
+    }
+
+    .thanks-explore__seal {
+      margin-bottom: 1rem;
+    }
+
+    .thanks-explore__eyebrow {
+      margin-top: 0.5rem;
+    }
+  }
+</style>
