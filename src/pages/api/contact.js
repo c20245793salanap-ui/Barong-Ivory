@@ -75,14 +75,27 @@ export async function POST({ request }) {
   }
 
   const apiKey = runtimeEnv.RESEND_API_KEY || import.meta.env.RESEND_API_KEY;
-  const from = runtimeEnv.CONTACT_FROM_EMAIL || import.meta.env.CONTACT_FROM_EMAIL;
+  const configuredFrom = runtimeEnv.CONTACT_FROM_EMAIL || import.meta.env.CONTACT_FROM_EMAIL;
+  const from = configuredFrom || 'onboarding@resend.dev';
   const to = runtimeEnv.CONTACT_TO_EMAIL || import.meta.env.CONTACT_TO_EMAIL;
   const placeholderConfig = /your_resend_api_key|your[_ -]?email|example\.com|placeholder/i;
+  const missingConfig = [];
 
-  if (!apiKey || !from || !to || placeholderConfig.test(apiKey) || placeholderConfig.test(to)) {
+  if (!apiKey || placeholderConfig.test(apiKey)) missingConfig.push('RESEND_API_KEY');
+  if (
+    configuredFrom &&
+    (placeholderConfig.test(configuredFrom) || /your-verified-domain/i.test(configuredFrom))
+  ) {
+    missingConfig.push('CONTACT_FROM_EMAIL');
+  }
+  if (!to || placeholderConfig.test(to)) missingConfig.push('CONTACT_TO_EMAIL');
+
+  if (missingConfig.length) {
     return respond(
       request,
-      { message: 'Email delivery is not configured. Your inquiry was not sent.' },
+      {
+        message: `Email delivery is not configured. Set ${missingConfig.join(', ')}. Your inquiry was not sent.`,
+      },
       503,
       '/error',
     );

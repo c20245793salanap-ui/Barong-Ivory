@@ -98,21 +98,27 @@ reports that the inquiry was not sent; it never returns a success-shaped fallbac
 
 1. Copy `.env.example` to `.env`.
 2. Set `RESEND_API_KEY` to a Resend API key.
-3. Set `CONTACT_FROM_EMAIL` to a sender address verified for your Resend account.
-4. Set `CONTACT_TO_EMAIL` to the inbox that should receive inquiries.
-5. Restart the dev server and test the form. The success page is shown only after Resend accepts
+3. Set `CONTACT_TO_EMAIL` to the inbox that should receive inquiries.
+4. Restart the dev server and test the form. The success page is shown only after Resend accepts
    the request.
 
-Never commit `.env` or paste a real API key into source control. For Vercel, add all three values
-in **Project Settings → Environment Variables** for the relevant deployment environments, then
-redeploy. The example sender/inbox values are placeholders and must be replaced.
+If `CONTACT_FROM_EMAIL` is not set, the endpoint uses Resend's `onboarding@resend.dev` test sender.
+Resend only permits that test sender to deliver to a recipient verified in your Resend account.
+To deliver to other inboxes, verify a sending domain with Resend and set `CONTACT_FROM_EMAIL` to
+an address on that domain.
+
+Never commit `.env` or paste a real API key into source control. For Vercel, add
+`RESEND_API_KEY` and `CONTACT_TO_EMAIL` in **Project Settings → Environment Variables** for the
+relevant deployment environments. Add `CONTACT_FROM_EMAIL` too if using a verified sender, then
+redeploy.
 
 ## Deploy to Vercel
 
 1. Push the project to a GitHub repository you control.
 2. Import that repository in Vercel and keep the Astro framework preset.
 3. Set the project root to this folder if the repository contains other folders.
-4. Add the Resend variables in **Project Settings → Environment Variables**.
+4. Add `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in **Project Settings → Environment Variables**.
+   Add `CONTACT_FROM_EMAIL` if using a verified sender domain.
 5. Deploy and test `/`, `/landmarks`, `/festivals`, `/visit`, and `/api/contact`.
 
 The repository and live deployment URLs are intentionally left as placeholders until the owner
